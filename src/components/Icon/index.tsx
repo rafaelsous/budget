@@ -9,7 +9,7 @@ type Props = {
   color?: ColorValue;
 };
 
-export function Icon({
+function Icon({
   name,
   size = 24,
   color = theme.COLORS.GRAY_700,
@@ -18,3 +18,5 @@ export function Icon({
 
   return <Svg width={size} height={size} color={color} />;
 }
+
+export { Icon, IconName };

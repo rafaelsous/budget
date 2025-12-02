@@ -1,0 +1,25 @@
+import { Text, View } from "react-native";
+
+import { styles } from "./styles";
+
+import { Icon, IconName } from "../Icon";
+import theme from "@/theme";
+
+type Props = {
+  icon: IconName;
+  title: string;
+  children?: React.ReactNode;
+};
+
+export function SectionInfo({ icon, title, children }: Readonly<Props>) {
+  return (
+    <View style={styles.container}>
+      <View style={styles.header}>
+        <Icon name={icon} color={theme.COLORS.PURPLE_BASE} />
+        <Text>{title}</Text>
+      </View>
+
+      <View style={styles.content}>{children}</View>
+    </View>
+  );
+}

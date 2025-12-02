@@ -5,6 +5,10 @@ import theme from "@/theme";
 export const styles = StyleSheet.create({
   container: {
     flex: 1,
+  },
+  content: {
+    marginTop: 20,
+    paddingHorizontal: 20,
     gap: 20,
   },
   title: {
