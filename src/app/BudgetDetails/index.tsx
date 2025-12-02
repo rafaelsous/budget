@@ -1,16 +1,19 @@
-import { Button, Text, View } from "react-native";
-import { useNavigation } from "@react-navigation/native";
+import { Text, View } from "react-native";
+import { useRoute } from "@react-navigation/native";
 
 import { styles } from "./styles";
 
+import { Header } from "@/components/Header";
+
 export function BudgetDetails() {
-  const { goBack } = useNavigation();
+  const { params } = useRoute();
+  const { id } = params as { id: string };
 
   return (
     <View style={styles.container}>
-      <Text style={styles.title}>Budget Details Screen</Text>
+      <Header title={`Orçamento #${id}`} />
 
-      <Button title="Back" onPress={goBack} />
+      <Text style={styles.title}>Budget Details Screen</Text>
     </View>
   );
 }

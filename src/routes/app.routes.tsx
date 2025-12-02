@@ -20,8 +20,8 @@ export function AppRoutes() {
         },
       }}
     >
-      <Screen name="home" component={Home} />
       <Screen name="new" component={NewBudget} />
+      <Screen name="home" component={Home} />
       <Screen name="details" component={BudgetDetails} />
     </Navigator>
   );

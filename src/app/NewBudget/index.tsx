@@ -1,16 +1,15 @@
-import { Button, Text, View } from "react-native";
-import { useNavigation } from "@react-navigation/native";
+import { Text, View } from "react-native";
 
 import { styles } from "./styles";
 
-export function NewBudget() {
-  const { goBack } = useNavigation();
+import { Header } from "@/components/Header";
 
+export function NewBudget() {
   return (
     <View style={styles.container}>
-      <Text style={styles.title}>New Budget Screen</Text>
+      <Header title="Orçamento" />
 
-      <Button title="Back" onPress={goBack} />
+      <Text style={styles.title}>New Budget Screen</Text>
     </View>
   );
 }
