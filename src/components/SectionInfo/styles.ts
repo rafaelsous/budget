@@ -1,5 +1,6 @@
-import theme from "@/theme";
 import { StyleSheet } from "react-native";
+
+import theme from "@/theme";
 
 export const styles = StyleSheet.create({
   container: {
@@ -15,6 +16,11 @@ export const styles = StyleSheet.create({
     gap: 8,
     borderBottomWidth: 1,
     borderBottomColor: theme.COLORS.GRAY_300,
+  },
+  title: {
+    fontFamily: theme.FONT_FAMILY.REGULAR,
+    fontSize: theme.FONT_SIZE.XS,
+    color: theme.COLORS.GRAY_500,
   },
   content: {
     padding: 16,
