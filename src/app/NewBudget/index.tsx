@@ -1,15 +1,20 @@
+import { useState } from "react";
 import { ScrollView, Text, View } from "react-native";
 
 import { styles } from "./styles";
 
-import { BudgetStatus } from "@/utils/BudgetStatus";
+import { BudgetStatus, BUDGET_STATUS_KEYS } from "@/utils/BudgetStatus";
 
 import { Input } from "@/components/Input";
 import { Header } from "@/components/Header";
+import { RadioButton } from "@/components/RadioButton";
 import { SectionInfo } from "@/components/SectionInfo";
 import { StatusBadge } from "@/components/StatusBadge";
 
 export function NewBudget() {
+  const [status, setStatus] = useState(BudgetStatus.DRAFT);
+  const [sort, setSort] = useState("Mais recente");
+
   return (
     <View style={styles.container}>
       <Header title="Orçamento" />
@@ -26,15 +31,31 @@ export function NewBudget() {
           </SectionInfo>
 
           <SectionInfo icon="tag" title="Status">
-            <StatusBadge status={BudgetStatus.DRAFT} />
-            <StatusBadge status={BudgetStatus.SENT} />
-            <StatusBadge status={BudgetStatus.APPROVED} />
-            <StatusBadge status={BudgetStatus.DECLINED} />
+            <View style={styles.statusSection}>
+              {BUDGET_STATUS_KEYS.map((item) => (
+                <View key={item} style={styles.statusItem}>
+                  <RadioButton
+                    selected={status === BudgetStatus[item]}
+                    onPress={() => setStatus(BudgetStatus[item])}
+                  >
+                    <StatusBadge status={BudgetStatus[item]} />
+                  </RadioButton>
+                </View>
+              ))}
+            </View>
           </SectionInfo>
 
           <SectionInfo icon="note-with-text" title="Serviços inclusos">
-            <Text>Título</Text>
-            <Text>Título</Text>
+            {["Mais recente", "Mais antigo", "Maior valor", "Menor valor"].map(
+              (item) => (
+                <RadioButton
+                  key={item}
+                  label={item}
+                  selected={sort === item}
+                  onPress={() => setSort(item)}
+                />
+              )
+            )}
           </SectionInfo>
 
           <SectionInfo icon="credit-card" title="Investimento">

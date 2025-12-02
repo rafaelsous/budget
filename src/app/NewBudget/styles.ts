@@ -11,6 +11,14 @@ export const styles = StyleSheet.create({
     paddingHorizontal: 20,
     gap: 20,
   },
+  statusSection: {
+    flexDirection: "row",
+    flexWrap: "wrap",
+    rowGap: 12,
+  },
+  statusItem: {
+    width: "50%",
+  },
   title: {
     fontFamily: theme.FONT_FAMILY.BOLD,
     fontSize: theme.FONT_SIZE.LG,

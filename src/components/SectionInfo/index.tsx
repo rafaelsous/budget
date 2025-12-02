@@ -1,14 +1,13 @@
-import { Text, View } from "react-native";
+import { Text, View, ViewProps } from "react-native";
 
 import theme from "@/theme";
 import { styles } from "./styles";
 
 import { Icon, IconName } from "../Icon";
 
-type Props = {
+type Props = ViewProps & {
   icon: IconName;
   title: string;
-  children?: React.ReactNode;
 };
 
 export function SectionInfo({ icon, title, children }: Readonly<Props>) {

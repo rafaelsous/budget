@@ -12,14 +12,14 @@ export const styles = (status: BudgetStatus) => {
       background: theme.COLORS.GRAY_300,
     },
     sent: {
-      dot: theme.COLORS.GREEN_BASE,
-      label: theme.COLORS.GREEN_DARK,
-      background: theme.COLORS.GREEN_LIGHT,
-    },
-    approved: {
       dot: theme.COLORS.BLUE_BASE,
       label: theme.COLORS.BLUE_DARK,
       background: theme.COLORS.BLUE_LIGHT,
+    },
+    approved: {
+      dot: theme.COLORS.GREEN_BASE,
+      label: theme.COLORS.GREEN_DARK,
+      background: theme.COLORS.GREEN_LIGHT,
     },
     declined: {
       dot: theme.COLORS.RED_BASE,
