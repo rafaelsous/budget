@@ -1,0 +1,18 @@
+{
+  "expo": {
+    "name": "budget",
+    "slug": "budget",
+    "scheme": "budget",
+    "version": "1.0.0",
+    "android": {
+      "package": "com.rafaelsousa.budget",
+      "edgeToEdgeEnabled": true
+    },
+    "ios": {
+      "bundleIdentifier": "com.rafaelsousa.budget"
+    },
+    "plugins": [
+      "expo-font"
+    ]
+  }
+}
