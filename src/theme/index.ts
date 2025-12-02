@@ -10,7 +10,7 @@ export default {
     GRAY_500: "#676767",
     GRAY_600: "#4A4A4A",
     GRAY_700: "#0F0F0F",
-    RED_LIGHT: "##FFD6D6",
+    RED_LIGHT: "#FFD6D6",
     RED_BASE: "#DB4D4D",
     RED_DARK: "#9E4949",
     GREEN_LIGHT: "#BFF7BE",
