@@ -25,7 +25,7 @@ export const styles = (variant: ButtonVariant) => {
 
   return StyleSheet.create({
     container: {
-      height: 48,
+      height: 56,
       padding: 12,
       flexDirection: "row",
       alignItems: "center",

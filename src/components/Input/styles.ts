@@ -4,7 +4,7 @@ import theme from "@/theme";
 
 export const styles = StyleSheet.create({
   container: {
-    height: 48,
+    height: 56,
     paddingHorizontal: 16,
     flexDirection: "row",
     alignItems: "center",
@@ -22,5 +22,10 @@ export const styles = StyleSheet.create({
     fontFamily: theme.FONT_FAMILY.REGULAR,
     fontSize: theme.FONT_SIZE.MD,
     color: theme.COLORS.GRAY_700,
+  },
+  suffix: {
+    fontFamily: theme.FONT_FAMILY.REGULAR,
+    fontSize: theme.FONT_SIZE.MD,
+    color: theme.COLORS.GRAY_500,
   },
 });

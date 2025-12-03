@@ -7,6 +7,7 @@ export const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: theme.COLORS.GRAY_300,
     borderRadius: 10,
+    overflow: "hidden",
   },
   header: {
     paddingHorizontal: 16,
@@ -25,5 +26,9 @@ export const styles = StyleSheet.create({
   content: {
     padding: 16,
     gap: 12,
+  },
+  footer: {
+    borderTopWidth: 1,
+    borderTopColor: theme.COLORS.GRAY_300,
   },
 });

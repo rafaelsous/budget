@@ -9,8 +9,8 @@ export const styles = StyleSheet.create({
     gap: 10,
   },
   radio: {
-    width: 24,
-    height: 24,
+    width: 20,
+    height: 20,
     alignItems: "center",
     justifyContent: "center",
     borderWidth: 1,
@@ -18,7 +18,7 @@ export const styles = StyleSheet.create({
     borderRadius: 999,
   },
   radioSelected: {
-    borderWidth: 8,
+    borderWidth: 6,
     borderColor: theme.COLORS.PURPLE_BASE,
   },
   label: {

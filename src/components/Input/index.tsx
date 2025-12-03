@@ -1,5 +1,13 @@
 import { useState } from "react";
-import { LayoutAnimation, TextInput, TextInputProps, View } from "react-native";
+import {
+  LayoutAnimation,
+  StyleProp,
+  Text,
+  TextInput,
+  TextInputProps,
+  View,
+  ViewStyle,
+} from "react-native";
 
 import theme from "@/theme";
 import { styles } from "./styles";
@@ -10,9 +18,16 @@ type Props = TextInputProps & {
   iconLeft?: {
     name: IconName;
   };
+  suffix?: string;
+  containerStyle?: StyleProp<ViewStyle>;
 };
 
-export function Input({ iconLeft, ...rest }: Readonly<Props>) {
+export function Input({
+  iconLeft,
+  containerStyle,
+  suffix,
+  ...rest
+}: Readonly<Props>) {
   const [isFocused, setIsFocused] = useState(false);
 
   function onFocus() {
@@ -26,7 +41,9 @@ export function Input({ iconLeft, ...rest }: Readonly<Props>) {
   }
 
   return (
-    <View style={[styles.container, isFocused && styles.focused]}>
+    <View
+      style={[styles.container, isFocused && styles.focused, containerStyle]}
+    >
       {iconLeft && (
         <Icon
           name={iconLeft.name}
@@ -38,8 +55,19 @@ export function Input({ iconLeft, ...rest }: Readonly<Props>) {
         placeholderTextColor={theme.COLORS.GRAY_500}
         onFocus={onFocus}
         onBlur={onBlur}
+        keyboardType={suffix === "%" ? "numeric" : rest.keyboardType}
         {...rest}
       />
+      {suffix && (
+        <Text
+          style={[
+            styles.suffix,
+            isFocused && { color: theme.COLORS.PURPLE_BASE },
+          ]}
+        >
+          {suffix}
+        </Text>
+      )}
     </View>
   );
 }
