@@ -6,6 +6,7 @@ import { styles } from "./styles";
 import { BudgetStatus, BUDGET_STATUS_KEYS } from "@/utils/BudgetStatus";
 
 import { Input } from "@/components/Input";
+import { Button } from "@/components/Button";
 import { Header } from "@/components/Header";
 import { RadioButton } from "@/components/RadioButton";
 import { SectionInfo } from "@/components/SectionInfo";
@@ -49,6 +50,12 @@ export function NewBudget() {
             <ServiceCard />
             <ServiceCard />
             <ServiceCard />
+
+            <Button
+              title="Adicionar serviço"
+              variant="secondary"
+              iconLeft={{ name: "plus" }}
+            />
           </SectionInfo>
 
           <SectionInfo icon="credit-card" title="Investimento">
