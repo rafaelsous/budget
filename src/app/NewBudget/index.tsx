@@ -9,11 +9,11 @@ import { Input } from "@/components/Input";
 import { Header } from "@/components/Header";
 import { RadioButton } from "@/components/RadioButton";
 import { SectionInfo } from "@/components/SectionInfo";
+import { ServiceCard } from "@/components/ServiceCard";
 import { StatusBadge } from "@/components/StatusBadge";
 
 export function NewBudget() {
   const [status, setStatus] = useState(BudgetStatus.DRAFT);
-  const [sort, setSort] = useState("Mais recente");
 
   return (
     <View style={styles.container}>
@@ -46,16 +46,9 @@ export function NewBudget() {
           </SectionInfo>
 
           <SectionInfo icon="note-with-text" title="Serviços inclusos">
-            {["Mais recente", "Mais antigo", "Maior valor", "Menor valor"].map(
-              (item) => (
-                <RadioButton
-                  key={item}
-                  label={item}
-                  selected={sort === item}
-                  onPress={() => setSort(item)}
-                />
-              )
-            )}
+            <ServiceCard />
+            <ServiceCard />
+            <ServiceCard />
           </SectionInfo>
 
           <SectionInfo icon="credit-card" title="Investimento">
