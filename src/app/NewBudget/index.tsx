@@ -26,7 +26,7 @@ export function NewBudget() {
         footer={
           <Footer>
             <Button title="Cancelar" variant="secondary" />
-            <Button title="Salvar" iconLeft={{ name: "check" }} />
+            <Button title="Salvar" icon={{ name: "check" }} />
           </Footer>
         }
       >
@@ -72,7 +72,7 @@ export function NewBudget() {
                 <Button
                   title="Adicionar serviço"
                   variant="secondary"
-                  iconLeft={{ name: "plus" }}
+                  icon={{ name: "plus" }}
                 />
               </>
             }

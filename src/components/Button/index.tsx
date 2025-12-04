@@ -8,23 +8,32 @@ export type ButtonVariant = "primary" | "secondary" | "danger";
 type Props = TouchableOpacityProps & {
   title?: string;
   variant?: ButtonVariant;
-  iconLeft?: {
+  icon?: {
     name: IconName;
   };
+  isIconRight?: boolean;
 };
 
 export function Button({
   title,
   variant = "primary",
-  iconLeft,
+  icon,
+  isIconRight = false,
   ...rest
 }: Props) {
   const styles = dynamicStyles(variant);
 
   return (
     <TouchableOpacity style={styles.container} activeOpacity={0.7} {...rest}>
-      {iconLeft && <Icon name={iconLeft.name} color={styles.icon.color} />}
+      {icon && !isIconRight && (
+        <Icon name={icon.name} size={20} color={styles.icon.color} />
+      )}
+
       {title && <Text style={styles.title}>{title}</Text>}
+
+      {icon && isIconRight && (
+        <Icon name={icon.name} color={styles.icon.color} />
+      )}
     </TouchableOpacity>
   );
 }

@@ -47,6 +47,7 @@ export function Input({
       {iconLeft && (
         <Icon
           name={iconLeft.name}
+          size={20}
           color={isFocused ? theme.COLORS.PURPLE_BASE : theme.COLORS.GRAY_600}
         />
       )}

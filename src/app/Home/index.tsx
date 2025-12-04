@@ -1,11 +1,15 @@
+import { useState } from "react";
 import { Text, View } from "react-native";
 import { useNavigation } from "@react-navigation/native";
 
 import { styles } from "./styles";
 
+import { Input } from "@/components/Input";
 import { Button } from "@/components/Button";
 
 export function Home() {
+  const [filter, setFilter] = useState("");
+
   const { navigate } = useNavigation();
 
   return (
@@ -18,8 +22,22 @@ export function Home() {
 
         <Button
           title="Novo"
-          iconLeft={{ name: "plus" }}
+          icon={{ name: "plus" }}
           onPress={() => navigate("new")}
+        />
+      </View>
+
+      <View style={styles.filter}>
+        <Input
+          iconLeft={{ name: "search" }}
+          placeholder="Título ou cliente"
+          containerStyle={{ flex: 1 }}
+          onChangeText={setFilter}
+        />
+
+        <Button
+          icon={{ name: "filter" }}
+          variant={filter.trim() ? "primary" : "secondary"}
         />
       </View>
     </View>
