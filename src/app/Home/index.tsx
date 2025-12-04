@@ -1,11 +1,14 @@
 import { useState } from "react";
-import { Text, View } from "react-native";
+import { FlatList, Text, View } from "react-native";
 import { useNavigation } from "@react-navigation/native";
 
 import { styles } from "./styles";
 
+import { budgets } from "@/utils/budgetData";
+
 import { Input } from "@/components/Input";
 import { Button } from "@/components/Button";
+import { BudgetCard } from "@/components/BudgetCard";
 
 export function Home() {
   const [filter, setFilter] = useState("");
@@ -27,17 +30,31 @@ export function Home() {
         />
       </View>
 
-      <View style={styles.filter}>
-        <Input
-          iconLeft={{ name: "search" }}
-          placeholder="Título ou cliente"
-          containerStyle={{ flex: 1 }}
-          onChangeText={setFilter}
-        />
+      <View style={styles.content}>
+        <View style={styles.filter}>
+          <Input
+            iconLeft={{ name: "search" }}
+            placeholder="Título ou cliente"
+            containerStyle={{ flex: 1 }}
+            onChangeText={setFilter}
+          />
 
-        <Button
-          icon={{ name: "filter" }}
-          variant={filter.trim() ? "primary" : "secondary"}
+          <Button
+            icon={{ name: "filter" }}
+            isIconRight
+            variant={filter.trim() ? "primary" : "secondary"}
+          />
+        </View>
+
+        <FlatList
+          data={budgets}
+          keyExtractor={(item) => item.id}
+          renderItem={({ item }) => <BudgetCard data={item} />}
+          showsVerticalScrollIndicator={false}
+          contentContainerStyle={{
+            paddingBottom: 280,
+            gap: 8,
+          }}
         />
       </View>
     </View>

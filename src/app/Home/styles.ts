@@ -5,7 +5,6 @@ import theme from "@/theme";
 export const styles = StyleSheet.create({
   container: {
     flex: 1,
-    gap: 24,
   },
   header: {
     paddingVertical: 20,
@@ -16,6 +15,10 @@ export const styles = StyleSheet.create({
     gap: 16,
     borderBottomWidth: 1,
     borderBottomColor: theme.COLORS.GRAY_300,
+  },
+  content: {
+    paddingHorizontal: 20,
+    gap: 24,
   },
   textGroup: {
     gap: 2,
@@ -31,7 +34,7 @@ export const styles = StyleSheet.create({
     color: theme.COLORS.GRAY_500,
   },
   filter: {
-    paddingHorizontal: 20,
+    marginTop: 24,
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "space-between",
