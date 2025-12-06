@@ -23,6 +23,16 @@ export const styles = StyleSheet.create({
     fontSize: theme.FONT_SIZE.MD,
     color: theme.COLORS.GRAY_700,
   },
+  textarea: {
+    height: 120,
+    paddingVertical: 12,
+    borderRadius: 20,
+  },
+  preffix: {
+    fontFamily: theme.FONT_FAMILY.REGULAR,
+    fontSize: theme.FONT_SIZE.MD,
+    color: theme.COLORS.GRAY_500,
+  },
   suffix: {
     fontFamily: theme.FONT_FAMILY.REGULAR,
     fontSize: theme.FONT_SIZE.MD,

@@ -9,6 +9,7 @@ import { Input } from "@/components/Input";
 import { Button } from "@/components/Button";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
+import { Overlay } from "@/components/Overlay";
 import { RadioButton } from "@/components/RadioButton";
 import { SectionInfo } from "@/components/SectionInfo";
 import { ServiceCard } from "@/components/ServiceCard";
@@ -17,6 +18,11 @@ import { ScreenWithFooter } from "@/components/ScreenWithFooter";
 
 export function NewBudget() {
   const [status, setStatus] = useState(BudgetStatus.DRAFT);
+  const [isOpenOverlay, setIsOpenOverlay] = useState(false);
+
+  function handleCloseOverlay() {
+    setIsOpenOverlay(false);
+  }
 
   return (
     <View style={styles.container}>
@@ -73,6 +79,7 @@ export function NewBudget() {
                   title="Adicionar serviço"
                   variant="secondary"
                   icon={{ name: "plus" }}
+                  onPress={() => setIsOpenOverlay(true)}
                 />
               </>
             }
@@ -129,6 +136,30 @@ export function NewBudget() {
           />
         </View>
       </ScreenWithFooter>
+
+      <Overlay
+        title="Serviço"
+        visible={isOpenOverlay}
+        onConfirm={() => {}}
+        onCancel={handleCloseOverlay}
+        content={
+          <>
+            <Input placeholder="Serviço prestado" />
+            <Input isTextArea placeholder="Descrição do serviço" />
+            <Input placeholder="0,00" preffix="R$" />
+          </>
+        }
+        footer={
+          <Footer>
+            <Button
+              icon={{ name: "trash" }}
+              variant="danger"
+              onPress={() => {}}
+            />
+            <Button title="Salvar" icon={{ name: "check" }} />
+          </Footer>
+        }
+      />
     </View>
   );
 }

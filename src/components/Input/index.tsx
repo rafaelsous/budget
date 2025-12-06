@@ -18,14 +18,18 @@ type Props = TextInputProps & {
   iconLeft?: {
     name: IconName;
   };
+  preffix?: string;
   suffix?: string;
+  isTextArea?: boolean;
   containerStyle?: StyleProp<ViewStyle>;
 };
 
 export function Input({
   iconLeft,
-  containerStyle,
+  preffix,
   suffix,
+  isTextArea = false,
+  containerStyle,
   ...rest
 }: Readonly<Props>) {
   const [isFocused, setIsFocused] = useState(false);
@@ -42,7 +46,12 @@ export function Input({
 
   return (
     <View
-      style={[styles.container, isFocused && styles.focused, containerStyle]}
+      style={[
+        styles.container,
+        isFocused && styles.focused,
+        containerStyle,
+        isTextArea && styles.textarea,
+      ]}
     >
       {iconLeft && (
         <Icon
@@ -51,14 +60,31 @@ export function Input({
           color={isFocused ? theme.COLORS.PURPLE_BASE : theme.COLORS.GRAY_600}
         />
       )}
+      {preffix && (
+        <Text
+          style={[
+            styles.preffix,
+            isFocused && { color: theme.COLORS.PURPLE_BASE },
+          ]}
+        >
+          {preffix}
+        </Text>
+      )}
+
       <TextInput
-        style={styles.input}
+        style={[styles.input, isTextArea && styles.textarea]}
         placeholderTextColor={theme.COLORS.GRAY_500}
         onFocus={onFocus}
         onBlur={onBlur}
-        keyboardType={suffix === "%" ? "numeric" : rest.keyboardType}
+        keyboardType={
+          preffix === "R$" || suffix === "%" ? "numeric" : rest.keyboardType
+        }
+        multiline={isTextArea}
+        numberOfLines={isTextArea ? 4 : 1}
+        textAlignVertical={isTextArea ? "top" : "center"}
         {...rest}
       />
+
       {suffix && (
         <Text
           style={[
