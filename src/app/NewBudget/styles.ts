@@ -97,4 +97,10 @@ export const styles = StyleSheet.create({
     fontFamily: theme.FONT_FAMILY.BOLD,
     fontSize: theme.FONT_SIZE.LG,
   },
+  amountGroup: {
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "space-between",
+    gap: 8,
+  },
 });

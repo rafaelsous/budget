@@ -14,14 +14,24 @@ import { RadioButton } from "@/components/RadioButton";
 import { SectionInfo } from "@/components/SectionInfo";
 import { ServiceCard } from "@/components/ServiceCard";
 import { StatusBadge } from "@/components/StatusBadge";
+import { QuantityButton } from "@/components/QuantityButton";
 import { ScreenWithFooter } from "@/components/ScreenWithFooter";
 
 export function NewBudget() {
   const [status, setStatus] = useState(BudgetStatus.DRAFT);
   const [isOpenOverlay, setIsOpenOverlay] = useState(false);
+  const [quantity, setQuantity] = useState(1);
 
   function handleCloseOverlay() {
     setIsOpenOverlay(false);
+  }
+
+  function handleIncrementQuantity() {
+    setQuantity(quantity + 1);
+  }
+
+  function handleDecrementQuantity() {
+    setQuantity(quantity > 1 ? quantity - 1 : 1);
   }
 
   return (
@@ -146,7 +156,19 @@ export function NewBudget() {
           <>
             <Input placeholder="Serviço prestado" />
             <Input isTextArea placeholder="Descrição do serviço" />
-            <Input placeholder="0,00" preffix="R$" />
+
+            <View style={styles.amountGroup}>
+              <Input
+                placeholder="0,00"
+                preffix="R$"
+                containerStyle={{ flex: 1 }}
+              />
+              <QuantityButton
+                value={quantity}
+                onIncrement={handleIncrementQuantity}
+                onDecrement={handleDecrementQuantity}
+              />
+            </View>
           </>
         }
         footer={
