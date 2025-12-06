@@ -4,6 +4,7 @@ import theme from "@/theme";
 
 export const styles = StyleSheet.create({
   container: {
+    width: "100%",
     paddingVertical: 20,
     paddingHorizontal: 20,
     flexDirection: "row",

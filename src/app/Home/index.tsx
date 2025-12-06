@@ -8,12 +8,19 @@ import { budgets } from "@/utils/budgetData";
 
 import { Input } from "@/components/Input";
 import { Button } from "@/components/Button";
+import { Footer } from "@/components/Footer";
+import { Overlay } from "@/components/Overlay";
 import { BudgetCard } from "@/components/BudgetCard";
 
 export function Home() {
   const [filter, setFilter] = useState("");
+  const [isOpenOverlay, setIsOpenOverlay] = useState(false);
 
   const { navigate } = useNavigation();
+
+  function handleCloseOverlay() {
+    setIsOpenOverlay(false);
+  }
 
   return (
     <View style={styles.container}>
@@ -43,6 +50,7 @@ export function Home() {
             icon={{ name: "filter" }}
             isIconRight
             variant={filter.trim() ? "primary" : "secondary"}
+            onPress={() => setIsOpenOverlay(true)}
           />
         </View>
 
@@ -57,6 +65,26 @@ export function Home() {
           }}
         />
       </View>
+
+      <Overlay
+        title="Filtrar e ordernar"
+        visible={isOpenOverlay}
+        onConfirm={() => {}}
+        onCancel={handleCloseOverlay}
+        content={
+          <>
+            <Text>First content</Text>
+            <Text>Second content</Text>
+            <Text>Third content</Text>
+          </>
+        }
+        footer={
+          <Footer>
+            <Button title="Resetar filtros" variant="secondary" />
+            <Button title="Aplicar" icon={{ name: "check" }} />
+          </Footer>
+        }
+      />
     </View>
   );
 }
