@@ -40,4 +40,15 @@ export const styles = StyleSheet.create({
     justifyContent: "space-between",
     gap: 8,
   },
+  filterSection: {
+    gap: 16,
+  },
+  filterLabel: {
+    fontFamily: theme.FONT_FAMILY.REGULAR,
+    fontSize: theme.FONT_SIZE.XS,
+    color: theme.COLORS.GRAY_500,
+  },
+  statusGroup: {
+    gap: 12,
+  },
 });
