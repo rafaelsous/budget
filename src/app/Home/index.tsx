@@ -1,13 +1,14 @@
 import { useMemo } from "react";
+import { useDebounce } from "use-debounce";
 import { FlatList, Text, View } from "react-native";
 import { useNavigation } from "@react-navigation/native";
 
 import { styles } from "./styles";
 
-import { BUDGET_SORT_KEYS, SortByDescription } from "@/utils/BudgetSort";
 import { budgets } from "@/utils/budgetData";
 import { BudgetStatus } from "@/utils/BudgetStatus";
 import { filterBudgets } from "@/utils/filterBudgets";
+import { BUDGET_SORT_KEYS, SortByDescription } from "@/utils/BudgetSort";
 
 import { useFilters } from "@/hooks/useFilters";
 
@@ -36,9 +37,16 @@ export function Home() {
     handleResetFilters,
   } = useFilters();
 
+  const [debounceSearch] = useDebounce(filters.search, 300);
+
   const filteredBudgets = useMemo(
-    () => filterBudgets(budgets, filters),
-    [budgets, filters]
+    () =>
+      filterBudgets(budgets, {
+        search: debounceSearch,
+        statuses: filters.statuses,
+        sortBy: filters.sortBy,
+      }),
+    [budgets, debounceSearch, filters.statuses, filters.sortBy]
   );
 
   return (
