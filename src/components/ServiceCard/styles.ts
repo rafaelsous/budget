@@ -5,10 +5,9 @@ import theme from "@/theme";
 export const styles = StyleSheet.create({
   container: {
     width: "100%",
-    marginBottom: 20,
     flexDirection: "row",
     alignItems: "center",
-    justifyContent: "space-evenly",
+    justifyContent: "space-between",
     gap: 16,
   },
   group: {

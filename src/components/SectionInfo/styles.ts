@@ -24,8 +24,9 @@ export const styles = StyleSheet.create({
     color: theme.COLORS.GRAY_500,
   },
   content: {
-    padding: 16,
-    gap: 12,
+    paddingVertical: 16,
+    paddingHorizontal: 20,
+    gap: 20,
   },
   footer: {
     borderTopWidth: 1,

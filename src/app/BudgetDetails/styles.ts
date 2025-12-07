@@ -7,5 +7,6 @@ export const styles = StyleSheet.create({
   },
   content: {
     paddingHorizontal: 20,
+    gap: 20,
   },
 });

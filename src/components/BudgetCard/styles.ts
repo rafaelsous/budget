@@ -16,12 +16,13 @@ export const styles = StyleSheet.create({
   },
   textGroup: {
     maxWidth: 214,
-    gap: 8,
+    gap: 12,
   },
   title: {
     fontFamily: theme.FONT_FAMILY.BOLD,
     fontSize: theme.FONT_SIZE.MD,
     color: theme.COLORS.GRAY_700,
+    lineHeight: 20,
   },
   customer: {
     fontFamily: theme.FONT_FAMILY.REGULAR,
