@@ -14,6 +14,7 @@ export const styles = StyleSheet.create({
     borderBottomColor: theme.COLORS.GRAY_300,
   },
   title: {
+    flex: 1,
     fontFamily: theme.FONT_FAMILY.BOLD,
     fontSize: theme.FONT_SIZE.SM,
     color: theme.COLORS.GRAY_700,

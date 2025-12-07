@@ -7,9 +7,10 @@ import { Icon } from "../Icon";
 
 type Props = {
   title: string;
+  contentRight?: React.ReactNode;
 };
 
-export function Header({ title }: Readonly<Props>) {
+export function Header({ title, contentRight }: Readonly<Props>) {
   const { navigate } = useNavigation();
 
   return (
@@ -21,7 +22,10 @@ export function Header({ title }: Readonly<Props>) {
       >
         <Icon name="chevron-left" />
       </TouchableOpacity>
+
       <Text style={styles.title}>{title}</Text>
+
+      {contentRight}
     </View>
   );
 }
