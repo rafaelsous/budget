@@ -49,12 +49,22 @@ export function Home() {
     [budgets, debounceSearch, filters.statuses, filters.sortBy]
   );
 
+  const draftStatusCount = useMemo(() => {
+    return budgets.reduce((acc, budget) => {
+      if (budget.status === BudgetStatus.DRAFT) acc++;
+      return acc;
+    }, 0);
+  }, [budgets]);
+
   return (
     <View style={styles.container}>
       <View style={styles.header}>
         <View style={styles.textGroup}>
           <Text style={styles.title}>Orçamentos</Text>
-          <Text style={styles.subtitle}>Você tem 1 item em rascunho</Text>
+
+          <Text style={styles.subtitle}>
+            Você tem {draftStatusCount} item em rascunho
+          </Text>
         </View>
 
         <Button
