@@ -9,15 +9,16 @@ import { budgets } from "@/utils/budgetData";
 import { BudgetStatus } from "@/utils/BudgetStatus";
 import { filterBudgets } from "@/utils/filterBudgets";
 
+import { useFilters } from "@/hooks/useFilters";
+
 import { Input } from "@/components/Input";
 import { Button } from "@/components/Button";
 import { Footer } from "@/components/Footer";
 import { Overlay } from "@/components/Overlay";
+import { Checkbox } from "@/components/Checkbox";
 import { BudgetCard } from "@/components/BudgetCard";
-import { CheckButton } from "@/components/CheckButton";
 import { RadioButton } from "@/components/RadioButton";
 import { StatusBadge } from "@/components/StatusBadge";
-import { useFilters } from "@/hooks/useFilters";
 
 export function Home() {
   const { navigate } = useNavigation();
@@ -98,12 +99,12 @@ export function Home() {
               <View style={styles.statusGroup}>
                 {Object.values(BudgetStatus).map((status) => (
                   <View key={status}>
-                    <CheckButton
+                    <Checkbox
                       checked={draftFilters.statuses!.includes(status)}
                       onPress={() => toggleDraftStatus(status)}
                     >
                       <StatusBadge status={status} />
-                    </CheckButton>
+                    </Checkbox>
                   </View>
                 ))}
               </View>

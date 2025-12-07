@@ -11,7 +11,7 @@ type Props = PressableProps & {
   checked: boolean;
 };
 
-export function CheckButton({
+export function Checkbox({
   label,
   children,
   checked,
