@@ -11,7 +11,3 @@ export const BudgetStatusDescription: Record<BudgetStatus, string> = {
   [BudgetStatus.APPROVED]: "Aprovado",
   [BudgetStatus.DECLINED]: "Recusado",
 };
-
-export const BUDGET_STATUS_KEYS = Object.keys(BudgetStatus) as Array<
-  keyof typeof BudgetStatus
->;

@@ -4,5 +4,5 @@ import { BudgetStatus } from "./BudgetStatus";
 export type BudgetFilters = {
   statuses?: BudgetStatus[];
   search?: string;
-  sortBy?: keyof typeof BudgetSort;
+  sortBy?: BudgetSort;
 };

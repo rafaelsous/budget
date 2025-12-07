@@ -8,7 +8,7 @@ import { styles } from "./styles";
 import { budgets } from "@/utils/budgetData";
 import { BudgetStatus } from "@/utils/BudgetStatus";
 import { filterBudgets } from "@/utils/filterBudgets";
-import { BUDGET_SORT_KEYS, SortByDescription } from "@/utils/BudgetSort";
+import { BudgetSort, SortByDescription } from "@/utils/BudgetSort";
 
 import { useFilters } from "@/hooks/useFilters";
 
@@ -122,7 +122,7 @@ export function Home() {
               <Text style={styles.filterLabel}>Ordenação</Text>
 
               <View style={styles.statusGroup}>
-                {BUDGET_SORT_KEYS.map((item) => (
+                {Object.values(BudgetSort).map((item) => (
                   <View key={item}>
                     <RadioButton
                       label={SortByDescription[item]}

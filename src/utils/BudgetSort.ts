@@ -5,13 +5,9 @@ export enum BudgetSort {
   VALUE_ASC = "value_asc",
 }
 
-export const SortByDescription: Record<keyof typeof BudgetSort, string> = {
-  ["DATE_DESC"]: "Mais recente",
-  ["DATE_ASC"]: "Mais antigo",
-  ["VALUE_DESC"]: "Maior valor",
-  ["VALUE_ASC"]: "Menor valor",
+export const SortByDescription: Record<BudgetSort, string> = {
+  [BudgetSort.DATE_DESC]: "Mais recente",
+  [BudgetSort.DATE_ASC]: "Mais antigo",
+  [BudgetSort.VALUE_DESC]: "Maior valor",
+  [BudgetSort.VALUE_ASC]: "Menor valor",
 };
-
-export const BUDGET_SORT_KEYS = Object.keys(BudgetSort) as Array<
-  keyof typeof BudgetSort
->;

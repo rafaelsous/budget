@@ -3,7 +3,7 @@ import { Text, View } from "react-native";
 
 import { styles } from "./styles";
 
-import { BudgetStatus, BUDGET_STATUS_KEYS } from "@/utils/BudgetStatus";
+import { BudgetStatus } from "@/utils/BudgetStatus";
 
 import { Input } from "@/components/Input";
 import { Button } from "@/components/Button";
@@ -63,13 +63,13 @@ export function NewBudget() {
             title="Status"
             content={
               <View style={styles.statusSection}>
-                {BUDGET_STATUS_KEYS.map((item) => (
+                {Object.values(BudgetStatus).map((item) => (
                   <View key={item} style={styles.statusItem}>
                     <RadioButton
-                      selected={status === BudgetStatus[item]}
-                      onPress={() => setStatus(BudgetStatus[item])}
+                      selected={status === item}
+                      onPress={() => setStatus(item)}
                     >
-                      <StatusBadge status={BudgetStatus[item]} />
+                      <StatusBadge status={item} />
                     </RadioButton>
                   </View>
                 ))}

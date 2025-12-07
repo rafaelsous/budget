@@ -50,7 +50,7 @@ export function useFilters() {
     }));
   }
 
-  function handleDraftSort(sort: keyof typeof BudgetSort) {
+  function handleDraftSort(sort: BudgetSort) {
     setDraftFilters((prev) => ({
       ...prev,
       sortBy: prev.sortBy === sort ? undefined : sort,
