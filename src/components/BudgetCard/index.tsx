@@ -3,20 +3,11 @@ import { Text, TouchableOpacity, View } from "react-native";
 
 import { styles } from "./styles";
 
-import { BudgetStatus } from "@/utils/BudgetStatus";
-
 import { StatusBadge } from "../StatusBadge";
-
-export type BudgetProps = {
-  id: string;
-  title: string;
-  customer: string;
-  value: string;
-  status: keyof typeof BudgetStatus;
-};
+import { Budget } from "@/utils/BudgetCreate";
 
 type Props = {
-  data: BudgetProps;
+  data: Budget;
 };
 
 export function BudgetCard({ data }: Readonly<Props>) {
@@ -40,7 +31,7 @@ export function BudgetCard({ data }: Readonly<Props>) {
 
       <View style={styles.currencyGroup}>
         <StatusBadge
-          status={BudgetStatus[data.status]}
+          status={data.status}
           containerStyle={{ position: "relative", top: -8, right: -8 }}
         />
 

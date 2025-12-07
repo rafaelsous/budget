@@ -1,4 +1,3 @@
-import { useState } from "react";
 import { Pressable, PressableProps, Text, View } from "react-native";
 
 import theme from "@/theme";
@@ -18,17 +17,10 @@ export function CheckButton({
   checked,
   ...rest
 }: Readonly<Props>) {
-  const [selected, setSelected] = useState(false);
-
   return (
-    <Pressable
-      style={styles.container}
-      onPress={() => setSelected(!selected)}
-      hitSlop={16}
-      {...rest}
-    >
-      <View style={[styles.checkbox, selected && styles.checked]}>
-        {selected && <Icon name="check" size={16} color={theme.COLORS.WHITE} />}
+    <Pressable style={styles.container} hitSlop={16} {...rest}>
+      <View style={[styles.checkbox, checked && styles.checked]}>
+        {checked && <Icon name="check" size={16} color={theme.COLORS.WHITE} />}
       </View>
 
       {children}

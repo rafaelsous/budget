@@ -1,11 +1,13 @@
-import { useState } from "react";
+import { useMemo } from "react";
 import { FlatList, Text, View } from "react-native";
 import { useNavigation } from "@react-navigation/native";
 
 import { styles } from "./styles";
 
+import { BUDGET_SORT_KEYS, SortByDescription } from "@/utils/BudgetSort";
 import { budgets } from "@/utils/budgetData";
-import { BUDGET_STATUS_KEYS, BudgetStatus } from "@/utils/BudgetStatus";
+import { BudgetStatus } from "@/utils/BudgetStatus";
+import { filterBudgets } from "@/utils/filterBudgets";
 
 import { Input } from "@/components/Input";
 import { Button } from "@/components/Button";
@@ -13,33 +15,30 @@ import { Footer } from "@/components/Footer";
 import { Overlay } from "@/components/Overlay";
 import { BudgetCard } from "@/components/BudgetCard";
 import { CheckButton } from "@/components/CheckButton";
-import { StatusBadge } from "@/components/StatusBadge";
 import { RadioButton } from "@/components/RadioButton";
-
-const BUDGET_SORT_OPTIONS = [
-  "Mais recente",
-  "Mais antigo",
-  "Maior valor",
-  "Menor valor",
-];
+import { StatusBadge } from "@/components/StatusBadge";
+import { useFilters } from "@/hooks/useFilters";
 
 export function Home() {
-  const [filter, setFilter] = useState("");
-  const [statuses, setStatuses] = useState<BudgetStatus[]>([]);
-  const [sort, setSort] = useState<string | null>(null);
-  const [isOpenOverlay, setIsOpenOverlay] = useState(false);
-
   const { navigate } = useNavigation();
+  const {
+    filters,
+    draftFilters,
+    isOpenOverlay,
+    handleOpenOverlay,
+    handleCloseOverlay,
+    hasActiveFilters,
+    handleSearchChange,
+    toggleDraftStatus,
+    handleDraftSort,
+    handleApplyFilters,
+    handleResetFilters,
+  } = useFilters();
 
-  function handleCloseOverlay() {
-    setIsOpenOverlay(false);
-  }
-
-  function handleResetFilter() {
-    setFilter("");
-    setSort(null);
-    setStatuses([]);
-  }
+  const filteredBudgets = useMemo(
+    () => filterBudgets(budgets, filters),
+    [budgets, filters]
+  );
 
   return (
     <View style={styles.container}>
@@ -62,24 +61,20 @@ export function Home() {
             iconLeft={{ name: "search" }}
             placeholder="Título ou cliente"
             containerStyle={{ flex: 1 }}
-            onChangeText={setFilter}
-            value={filter}
+            onChangeText={handleSearchChange}
+            value={filters.search}
           />
 
           <Button
             icon={{ name: "filter" }}
             isIconRight
-            variant={
-              filter.trim() || sort || statuses.length > 0
-                ? "primary"
-                : "secondary"
-            }
-            onPress={() => setIsOpenOverlay(true)}
+            variant={hasActiveFilters(filters) ? "primary" : "secondary"}
+            onPress={handleOpenOverlay}
           />
         </View>
 
         <FlatList
-          data={budgets}
+          data={filteredBudgets}
           keyExtractor={(item) => item.id}
           renderItem={({ item }) => <BudgetCard data={item} />}
           showsVerticalScrollIndicator={false}
@@ -101,12 +96,13 @@ export function Home() {
               <Text style={styles.filterLabel}>Status</Text>
 
               <View style={styles.statusGroup}>
-                {BUDGET_STATUS_KEYS.map((item) => (
-                  <View key={item}>
+                {Object.values(BudgetStatus).map((status) => (
+                  <View key={status}>
                     <CheckButton
-                      checked={statuses.includes(BudgetStatus[item])}
+                      checked={draftFilters.statuses!.includes(status)}
+                      onPress={() => toggleDraftStatus(status)}
                     >
-                      <StatusBadge status={BudgetStatus[item]} />
+                      <StatusBadge status={status} />
                     </CheckButton>
                   </View>
                 ))}
@@ -117,12 +113,12 @@ export function Home() {
               <Text style={styles.filterLabel}>Ordenação</Text>
 
               <View style={styles.statusGroup}>
-                {BUDGET_SORT_OPTIONS.map((item) => (
+                {BUDGET_SORT_KEYS.map((item) => (
                   <View key={item}>
                     <RadioButton
-                      label={item}
-                      selected={item === sort}
-                      onPress={() => setSort(item)}
+                      label={SortByDescription[item]}
+                      selected={draftFilters.sortBy === item}
+                      onPress={() => handleDraftSort(item)}
                     />
                   </View>
                 ))}
@@ -135,9 +131,13 @@ export function Home() {
             <Button
               title="Resetar filtros"
               variant="secondary"
-              onPress={handleResetFilter}
+              onPress={handleResetFilters}
             />
-            <Button title="Aplicar" icon={{ name: "check" }} />
+            <Button
+              title="Aplicar"
+              icon={{ name: "check" }}
+              onPress={handleApplyFilters}
+            />
           </Footer>
         }
       />
