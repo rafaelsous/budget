@@ -1,7 +1,8 @@
-import { Budget } from "./BudgetCreate";
+import { BudgetStorage } from "@/storage/budgetsStorage";
+
 import { BudgetFilters } from "./BudgetFilters";
 
-export function filterBudgets(data: Budget[], filters: BudgetFilters) {
+export function filterBudgets(data: BudgetStorage[], filters: BudgetFilters) {
   let result = [...data];
 
   // Texto (título ou cliente)

@@ -1,13 +1,11 @@
-import { useMemo } from "react";
 import { useDebounce } from "use-debounce";
-import { FlatList, Text, View } from "react-native";
-import { useNavigation } from "@react-navigation/native";
+import { useCallback, useMemo, useState } from "react";
+import { Alert, FlatList, Text, View } from "react-native";
+import { useFocusEffect, useNavigation } from "@react-navigation/native";
 
 import { styles } from "./styles";
 
-import { budgets } from "@/utils/budgetData";
 import { BudgetStatus } from "@/utils/BudgetStatus";
-import { filterBudgets } from "@/utils/filterBudgets";
 import { BudgetSort, SortByDescription } from "@/utils/BudgetSort";
 
 import { useFilters } from "@/hooks/useFilters";
@@ -15,14 +13,19 @@ import { useFilters } from "@/hooks/useFilters";
 import { Input } from "@/components/Input";
 import { Button } from "@/components/Button";
 import { Footer } from "@/components/Footer";
+import { Loading } from "@/components/Loading";
 import { Overlay } from "@/components/Overlay";
 import { Checkbox } from "@/components/Checkbox";
 import { BudgetCard } from "@/components/BudgetCard";
 import { RadioButton } from "@/components/RadioButton";
 import { StatusBadge } from "@/components/StatusBadge";
+import { budgetsStorage, BudgetStorage } from "@/storage/budgetsStorage";
 
 export function Home() {
+  const [budgets, setBudgets] = useState<BudgetStorage[]>([]);
+  const [isLoading, setIsLoading] = useState(true);
   const { navigate } = useNavigation();
+  const { getByFilters } = budgetsStorage;
   const {
     filters,
     draftFilters,
@@ -39,22 +42,32 @@ export function Home() {
 
   const [debounceSearch] = useDebounce(filters.search, 300);
 
-  const filteredBudgets = useMemo(
-    () =>
-      filterBudgets(budgets, {
-        search: debounceSearch,
-        statuses: filters.statuses,
-        sortBy: filters.sortBy,
-      }),
-    [budgets, debounceSearch, filters.statuses, filters.sortBy]
-  );
-
   const draftStatusCount = useMemo(() => {
     return budgets.reduce((acc, budget) => {
       if (budget.status === BudgetStatus.DRAFT) acc++;
       return acc;
     }, 0);
   }, [budgets]);
+
+  async function fetchBudgets() {
+    try {
+      setIsLoading(true);
+
+      const data = await getByFilters(filters);
+      setBudgets(data);
+    } catch (error) {
+      console.log(error);
+      Alert.alert("Orçamentos", "Não foi possível carregar os orçamentos.");
+    } finally {
+      setIsLoading(false);
+    }
+  }
+
+  useFocusEffect(
+    useCallback(() => {
+      fetchBudgets();
+    }, [debounceSearch, filters.statuses, filters.sortBy])
+  );
 
   return (
     <View style={styles.container}>
@@ -92,16 +105,29 @@ export function Home() {
           />
         </View>
 
-        <FlatList
-          data={filteredBudgets}
-          keyExtractor={(item) => item.id}
-          renderItem={({ item }) => <BudgetCard data={item} />}
-          showsVerticalScrollIndicator={false}
-          contentContainerStyle={{
-            paddingBottom: 280,
-            gap: 8,
-          }}
-        />
+        {isLoading ? (
+          <View style={{ marginTop: 32 }}>
+            <Loading />
+          </View>
+        ) : (
+          <FlatList
+            data={budgets}
+            keyExtractor={(item) => item.id}
+            renderItem={({ item }) => <BudgetCard data={item} />}
+            showsVerticalScrollIndicator={false}
+            contentContainerStyle={{
+              paddingBottom: 280,
+              gap: 8,
+            }}
+            ListEmptyComponent={() => (
+              <View style={styles.emptyList}>
+                <Text style={styles.emptyListText}>
+                  Você ainda não possui nenhum orçamento cadastrado.
+                </Text>
+              </View>
+            )}
+          />
+        )}
       </View>
 
       <Overlay

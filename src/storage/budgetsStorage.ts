@@ -2,16 +2,28 @@ import AsyncStorage from "@react-native-async-storage/async-storage";
 
 import { BudgetStatus } from "@/utils/BudgetStatus";
 
-const BUDGET_STORAGE_KEY = "@budget:budgets";
+import { BUDGET_STORAGE_KEY } from "./storageConfig";
+import { BudgetFilters } from "@/utils/BudgetFilters";
+import { filterBudgets } from "@/utils/filterBudgets";
+
+type BudgetService = {
+  id: string;
+  title: string;
+  description?: string;
+  price: number;
+  quantity: number;
+};
 
 export type BudgetStorage = {
   id: string;
   title: string;
   customer: string;
-  value: number;
   status: BudgetStatus;
+  discountPercent?: number;
   createdAt: Date;
   updatedAt: Date;
+
+  services: BudgetService[];
 };
 
 async function get(): Promise<BudgetStorage[]> {
@@ -24,6 +36,14 @@ async function get(): Promise<BudgetStorage[]> {
   }
 }
 
+async function getByFilters(filters: BudgetFilters): Promise<BudgetStorage[]> {
+  const storedBudgets = await get();
+
+  const result = filterBudgets(storedBudgets, filters);
+
+  return result;
+}
+
 export const budgetsStorage = {
-  get,
+  getByFilters,
 };
