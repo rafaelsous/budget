@@ -6,7 +6,7 @@ import { BUDGET_STORAGE_KEY } from "./storageConfig";
 import { BudgetFilters } from "@/utils/BudgetFilters";
 import { filterBudgets } from "@/utils/filterBudgets";
 
-type BudgetService = {
+export type BudgetService = {
   id: string;
   title: string;
   description?: string;
@@ -44,6 +44,22 @@ async function getByFilters(filters: BudgetFilters): Promise<BudgetStorage[]> {
   return result;
 }
 
+async function save(budgets: BudgetStorage[]): Promise<void> {
+  try {
+    await AsyncStorage.setItem(BUDGET_STORAGE_KEY, JSON.stringify(budgets));
+  } catch (error) {
+    throw new Error("SAVE_BUDGETS: " + error);
+  }
+}
+
+async function add(newBudget: BudgetStorage): Promise<void> {
+  const storedBudgets = await get();
+  const updatedBudgets = [...storedBudgets, newBudget];
+
+  await save(updatedBudgets);
+}
+
 export const budgetsStorage = {
   getByFilters,
+  add,
 };
