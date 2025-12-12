@@ -103,4 +103,18 @@ export const styles = StyleSheet.create({
     justifyContent: "space-between",
     gap: 8,
   },
+  emptyList: {
+    paddingVertical: 12,
+    paddingHorizontal: 16,
+    borderWidth: 1,
+    borderStyle: "dashed",
+    borderColor: theme.COLORS.GRAY_300,
+    borderRadius: 10,
+    backgroundColor: theme.COLORS.GRAY_100,
+  },
+  emptyListText: {
+    fontFamily: theme.FONT_FAMILY.REGULAR,
+    fontSize: theme.FONT_SIZE.SM,
+    color: theme.COLORS.GRAY_400,
+  },
 });

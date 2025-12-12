@@ -1,9 +1,11 @@
 import { useState } from "react";
-import { Text, View } from "react-native";
+import { Alert, Text, View } from "react-native";
 
 import { styles } from "./styles";
 
 import { BudgetStatus } from "@/utils/BudgetStatus";
+
+import { BudgetService } from "@/storage/budgetsStorage";
 
 import { Input } from "@/components/Input";
 import { Button } from "@/components/Button";
@@ -19,8 +21,14 @@ import { ScreenWithFooter } from "@/components/ScreenWithFooter";
 
 export function NewBudget() {
   const [status, setStatus] = useState(BudgetStatus.DRAFT);
-  const [isOpenOverlay, setIsOpenOverlay] = useState(false);
+  const [services, setServices] = useState<BudgetService[]>([]);
+  const [serviceTitle, setServiceTitle] = useState("Design de interfaces 2");
+  const [serviceDescription, setServiceDescription] = useState(
+    "Criação de wireframes e protótipos para o novo app mobile"
+  );
   const [quantity, setQuantity] = useState(1);
+  const [price, setPrice] = useState(3847.5);
+  const [isOpenOverlay, setIsOpenOverlay] = useState(false);
 
   function handleCloseOverlay() {
     setIsOpenOverlay(false);
@@ -32,6 +40,35 @@ export function NewBudget() {
 
   function handleDecrementQuantity() {
     setQuantity(quantity > 1 ? quantity - 1 : 1);
+  }
+
+  function handleAddService() {
+    if (serviceTitle.trim().length === 0) {
+      return Alert.alert("Erro", "O título do serviço é obrigatório.");
+    }
+
+    const serviceAlreadyExists = services.find(
+      (service) => service.title.toLowerCase() === serviceTitle.toLowerCase()
+    );
+
+    if (serviceAlreadyExists) {
+      return Alert.alert("Erro", "Já existe um serviço com esse título.");
+    }
+
+    if (price <= 0) {
+      return Alert.alert("Erro", "O preço do serviço deve ser maior que zero.");
+    }
+
+    const newService: BudgetService = {
+      id: Math.random().toString(36).substring(2),
+      title: serviceTitle,
+      description: serviceDescription,
+      price,
+      quantity,
+    };
+
+    setServices([...services, newService]);
+    handleCloseOverlay();
   }
 
   return (
@@ -82,8 +119,17 @@ export function NewBudget() {
             title="Serviços inclusos"
             content={
               <>
-                <ServiceCard />
-                <ServiceCard />
+                {services.length > 0 ? (
+                  services.map((service) => (
+                    <ServiceCard key={service.id} data={service} />
+                  ))
+                ) : (
+                  <View style={styles.emptyList}>
+                    <Text style={styles.emptyListText}>
+                      Nenhum serviço adicionado ainda.
+                    </Text>
+                  </View>
+                )}
 
                 <Button
                   title="Adicionar serviço"
@@ -104,7 +150,9 @@ export function NewBudget() {
                   <Text style={styles.label}>Subtotal</Text>
 
                   <View style={styles.subtotalGroup}>
-                    <Text style={styles.totalItens}>8 itens</Text>
+                    <Text style={styles.totalItens}>
+                      {services.length} itens
+                    </Text>
                     <Text style={styles.subtotalCurrency}>
                       R$ <Text style={styles.subtotalValue}>3.847,50</Text>
                     </Text>
@@ -154,14 +202,26 @@ export function NewBudget() {
         onCancel={handleCloseOverlay}
         content={
           <>
-            <Input placeholder="Serviço prestado" />
-            <Input isTextArea placeholder="Descrição do serviço" />
+            <Input
+              placeholder="Serviço prestado"
+              onChangeText={setServiceTitle}
+              value={serviceTitle}
+            />
+
+            <Input
+              isTextArea
+              placeholder="Descrição do serviço"
+              onChangeText={setServiceDescription}
+              value={serviceDescription}
+            />
 
             <View style={styles.amountGroup}>
               <Input
                 placeholder="0,00"
-                preffix="R$"
+                prefix="R$"
                 containerStyle={{ flex: 1 }}
+                onChangeText={(value) => setPrice(Number(value))}
+                value={price.toString()}
               />
               <QuantityButton
                 value={quantity}
@@ -178,7 +238,12 @@ export function NewBudget() {
               variant="danger"
               onPress={() => {}}
             />
-            <Button title="Salvar" icon={{ name: "check" }} />
+
+            <Button
+              title="Salvar"
+              icon={{ name: "check" }}
+              onPress={handleAddService}
+            />
           </Footer>
         }
       />

@@ -18,7 +18,7 @@ type Props = TextInputProps & {
   iconLeft?: {
     name: IconName;
   };
-  preffix?: string;
+  prefix?: string;
   suffix?: string;
   isTextArea?: boolean;
   containerStyle?: StyleProp<ViewStyle>;
@@ -26,7 +26,7 @@ type Props = TextInputProps & {
 
 export function Input({
   iconLeft,
-  preffix,
+  prefix,
   suffix,
   isTextArea = false,
   containerStyle,
@@ -60,14 +60,14 @@ export function Input({
           color={isFocused ? theme.COLORS.PURPLE_BASE : theme.COLORS.GRAY_600}
         />
       )}
-      {preffix && (
+      {prefix && (
         <Text
           style={[
-            styles.preffix,
+            styles.prefix,
             isFocused && { color: theme.COLORS.PURPLE_BASE },
           ]}
         >
-          {preffix}
+          {prefix}
         </Text>
       )}
 
@@ -77,7 +77,7 @@ export function Input({
         onFocus={onFocus}
         onBlur={onBlur}
         keyboardType={
-          preffix === "R$" || suffix === "%" ? "numeric" : rest.keyboardType
+          prefix === "R$" || suffix === "%" ? "numeric" : rest.keyboardType
         }
         multiline={isTextArea}
         numberOfLines={isTextArea ? 4 : 1}

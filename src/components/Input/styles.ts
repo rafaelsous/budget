@@ -28,7 +28,7 @@ export const styles = StyleSheet.create({
     paddingVertical: 12,
     borderRadius: 20,
   },
-  preffix: {
+  prefix: {
     fontFamily: theme.FONT_FAMILY.REGULAR,
     fontSize: theme.FONT_SIZE.MD,
     color: theme.COLORS.GRAY_500,
