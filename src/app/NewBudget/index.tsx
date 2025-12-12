@@ -1,9 +1,10 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Alert, Text, View } from "react-native";
 
 import { styles } from "./styles";
 
 import { BudgetStatus } from "@/utils/BudgetStatus";
+import { numberToCurrency } from "@/utils/numberToCurrency";
 
 import { BudgetService } from "@/storage/budgetsStorage";
 
@@ -28,6 +29,9 @@ export function NewBudget() {
   );
   const [quantity, setQuantity] = useState(1);
   const [price, setPrice] = useState(3847.5);
+  const [discountPercent, setDiscountPercent] = useState(0);
+  const [discountValue, setDiscountValue] = useState(0);
+  const [subtotal, setSubtotal] = useState(0);
   const [isOpenOverlay, setIsOpenOverlay] = useState(false);
 
   function handleCloseOverlay() {
@@ -70,6 +74,19 @@ export function NewBudget() {
     setServices([...services, newService]);
     handleCloseOverlay();
   }
+
+  useEffect(() => {
+    const subtotalCalculated = services.reduce((acc, service) => {
+      return acc + service.price * service.quantity;
+    }, 0);
+
+    setSubtotal(subtotalCalculated);
+  }, [services]);
+
+  useEffect(() => {
+    const discountCalculated = (subtotal * discountPercent) / 100;
+    setDiscountValue(discountCalculated);
+  }, [discountPercent, subtotal]);
 
   return (
     <View style={styles.container}>
@@ -154,7 +171,10 @@ export function NewBudget() {
                       {services.length} itens
                     </Text>
                     <Text style={styles.subtotalCurrency}>
-                      R$ <Text style={styles.subtotalValue}>3.847,50</Text>
+                      R${" "}
+                      <Text style={styles.subtotalValue}>
+                        {numberToCurrency(subtotal, true)}
+                      </Text>
                     </Text>
                   </View>
                 </View>
@@ -171,22 +191,39 @@ export function NewBudget() {
                         gap: 0,
                       }}
                       maxLength={2}
+                      onChangeText={(value) =>
+                        setDiscountPercent(Number(value))
+                      }
                     />
                   </View>
 
-                  <Text style={styles.discountCurrency}>
-                    - R$ <Text style={styles.discountValue}>200,00</Text>
-                  </Text>
+                  {discountPercent > 0 && (
+                    <Text style={styles.discountCurrency}>
+                      - R${" "}
+                      <Text style={styles.discountValue}>
+                        {numberToCurrency(discountValue, true)}
+                      </Text>
+                    </Text>
+                  )}
                 </View>
               </>
             }
             footer={
               <View style={styles.investimentFooter}>
                 <Text style={styles.footerLabel}>Valor total</Text>
+
                 <View style={styles.totalGroup}>
-                  <Text style={styles.discountTotal}>R$ 4.050,00</Text>
+                  {discountPercent > 0 && (
+                    <Text style={styles.discountTotal}>
+                      R$ {numberToCurrency(subtotal, true)}
+                    </Text>
+                  )}
+
                   <Text style={styles.totalCurrency}>
-                    R$ <Text style={styles.totalValue}>3.847,50</Text>
+                    R${" "}
+                    <Text style={styles.totalValue}>
+                      {numberToCurrency(subtotal - discountValue, true)}
+                    </Text>
                   </Text>
                 </View>
               </View>

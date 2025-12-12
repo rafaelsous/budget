@@ -4,6 +4,7 @@ import theme from "@/theme";
 import { styles } from "./styles";
 
 import { BudgetService } from "@/storage/budgetsStorage";
+
 import { numberToCurrency } from "@/utils/numberToCurrency";
 
 import { Icon } from "../Icon";
