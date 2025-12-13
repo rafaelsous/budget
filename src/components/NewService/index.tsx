@@ -1,17 +1,19 @@
 import { useState } from "react";
 import { View, Alert, TouchableOpacity, Text } from "react-native";
 
+import theme from "@/theme";
 import { styles } from "./styles";
 
 import { BudgetService } from "@/storage/budgetsStorage";
 
+import { useBottomSheetContext } from "@/context/bottomsheet.context";
+
+import { Icon } from "../Icon";
 import { Input } from "../Input";
 import { Button } from "../Button";
 import { Footer } from "../Footer";
 import { QuantityButton } from "../QuantityButton";
-import { useBottomSheetContext } from "@/context/bottomsheet.context";
-import theme from "@/theme";
-import { Icon } from "../Icon";
+import { BottomSheetInput } from "../BottomSheetInput";
 
 export function NewService() {
   const [services, setServices] = useState<BudgetService[]>([]);
@@ -75,13 +77,13 @@ export function NewService() {
       </View>
 
       <View style={styles.content}>
-        <Input
+        <BottomSheetInput
           placeholder="Serviço prestado"
           onChangeText={setServiceTitle}
           value={serviceTitle}
         />
 
-        <Input
+        <BottomSheetInput
           isTextArea
           placeholder="Descrição do serviço"
           onChangeText={setServiceDescription}
@@ -96,6 +98,7 @@ export function NewService() {
             onChangeText={(value) => setPrice(Number(value))}
             value={price.toString()}
           />
+
           <QuantityButton
             value={quantity}
             onIncrement={handleIncrementQuantity}

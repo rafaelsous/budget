@@ -8,6 +8,7 @@ import {
 import { TouchableWithoutFeedback, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import BottomSheet, { BottomSheetScrollView } from "@gorhom/bottom-sheet";
+
 import theme from "@/theme";
 
 type BottomSheetContextType = {
