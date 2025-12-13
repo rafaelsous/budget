@@ -13,7 +13,7 @@ export function BottomSheetInput({
   isTextArea = false,
   ...rest
 }: Readonly<Props>) {
-  const [isFocused, setIsFocused] = useState(true);
+  const [isFocused, setIsFocused] = useState(false);
 
   return (
     <View

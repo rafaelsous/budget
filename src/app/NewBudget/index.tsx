@@ -155,7 +155,7 @@ export function NewBudget() {
                   title="Adicionar serviço"
                   variant="secondary"
                   icon={{ name: "plus" }}
-                  onPress={() => openBottomSheet(<NewService />, 0)}
+                  onPress={() => openBottomSheet(<NewService />)}
                 />
               </>
             }

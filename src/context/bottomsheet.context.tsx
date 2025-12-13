@@ -5,14 +5,17 @@ import {
   useRef,
   useState,
 } from "react";
-import { TouchableWithoutFeedback, View } from "react-native";
+import BottomSheet, {
+  BottomSheetBackdrop,
+  BottomSheetScrollView,
+} from "@gorhom/bottom-sheet";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
-import BottomSheet, { BottomSheetScrollView } from "@gorhom/bottom-sheet";
 
 import theme from "@/theme";
+import { View } from "react-native";
 
 type BottomSheetContextType = {
-  openBottomSheet: (content: React.ReactNode, index: number) => void;
+  openBottomSheet: (content: React.ReactNode) => void;
   closeBottomSheet: () => void;
 };
 
@@ -20,95 +23,73 @@ const BottomSheetContext = createContext<BottomSheetContextType>(
   {} as BottomSheetContextType
 );
 
-function BottomSheetContextProvider({
+export function BottomSheetContextProvider({
   children,
 }: Readonly<React.PropsWithChildren>) {
-  const [content, setContent] = useState<React.ReactNode | null>(null);
-  const [index, setIndex] = useState<number>(-1);
-  const [isOpen, setIsOpen] = useState(false);
   const bottomSheetRef = useRef<BottomSheet>(null);
+  const [contentReady, setContentReady] = useState(false);
   const insets = useSafeAreaInsets();
-  const snapPoints = ["70%", "90%"];
+
+  const [content, setContent] = useState<React.ReactNode | null>(null);
 
   const openBottomSheet = useCallback(
-    (newContent: React.ReactNode, index: number) => {
-      setIndex(index);
-      setContent(newContent);
-      setIsOpen(true);
+    (newContent: React.ReactNode) => {
+      bottomSheetRef.current?.close();
 
       requestAnimationFrame(() => {
-        bottomSheetRef.current?.snapToIndex(index);
+        setContent(newContent);
+
+        requestAnimationFrame(() => {
+          setTimeout(() => {
+            bottomSheetRef.current?.expand();
+          }, 100);
+        });
       });
     },
-    []
+    [contentReady]
   );
 
   const closeBottomSheet = useCallback(() => {
-    setIsOpen(false);
-    setIndex(-1);
-    setContent(null);
     bottomSheetRef.current?.close();
-  }, []);
-
-  const handleSheetChanges = useCallback((index: number) => {
-    if (index === -1) {
-      setIsOpen(false);
-    }
+    setContent(null);
   }, []);
 
   return (
-    <BottomSheetContext.Provider
-      value={{
-        openBottomSheet,
-        closeBottomSheet,
-      }}
-    >
+    <BottomSheetContext.Provider value={{ openBottomSheet, closeBottomSheet }}>
       {children}
-
-      {isOpen && (
-        <TouchableWithoutFeedback onPress={closeBottomSheet}>
-          <View
-            style={{
-              position: "absolute",
-              inset: 0,
-              backgroundColor: "rgba(0, 0, 0, 0.2)",
-              zIndex: 1,
-            }}
-          />
-        </TouchableWithoutFeedback>
-      )}
 
       <BottomSheet
         ref={bottomSheetRef}
-        snapPoints={snapPoints}
-        index={index}
-        style={{ zIndex: 10 }}
+        index={-1}
+        enableDynamicSizing
         enablePanDownToClose
-        onChange={handleSheetChanges}
+        keyboardBehavior="interactive"
+        keyboardBlurBehavior="restore"
         backgroundStyle={{
           backgroundColor: theme.COLORS.WHITE,
           borderTopLeftRadius: 12,
           borderTopRightRadius: 12,
         }}
-        containerStyle={{
-          zIndex: 2,
-        }}
-        keyboardBehavior="extend"
-        keyboardBlurBehavior="restore"
-        android_keyboardInputMode="adjustResize"
+        backdropComponent={(props) => (
+          <BottomSheetBackdrop
+            {...props}
+            appearsOnIndex={0}
+            disappearsOnIndex={-1}
+            pressBehavior="close"
+            opacity={0.2}
+          />
+        )}
       >
         <BottomSheetScrollView
           contentContainerStyle={{ paddingBottom: insets.bottom }}
         >
-          {content}
+          <View onLayout={() => setContentReady(true)}>{content}</View>
         </BottomSheetScrollView>
       </BottomSheet>
     </BottomSheetContext.Provider>
   );
 }
 
-function useBottomSheetContext() {
+export function useBottomSheetContext() {
   return useContext(BottomSheetContext);
 }
-
-export { BottomSheetContextProvider, useBottomSheetContext };

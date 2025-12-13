@@ -6,6 +6,7 @@ import { styles } from "./styles";
 
 import { BudgetService } from "@/storage/budgetsStorage";
 
+import { useKeyboardVisible } from "@/hooks/useKeyboardVisible";
 import { useBottomSheetContext } from "@/context/bottomsheet.context";
 
 import { Icon } from "../Icon";
@@ -24,6 +25,7 @@ export function NewService() {
   const [quantity, setQuantity] = useState(1);
   const [price, setPrice] = useState(3847.5);
   const { closeBottomSheet } = useBottomSheetContext();
+  const { isKeyboardVisible } = useKeyboardVisible();
 
   function handleIncrementQuantity() {
     setQuantity(quantity + 1);
@@ -107,7 +109,7 @@ export function NewService() {
         </View>
       </View>
 
-      <Footer>
+      <Footer containerStyle={isKeyboardVisible && { paddingBottom: 0 }}>
         <Button icon={{ name: "trash" }} variant="danger" onPress={() => {}} />
 
         <Button

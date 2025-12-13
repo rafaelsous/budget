@@ -100,7 +100,7 @@ export function Home() {
             icon={{ name: "filter" }}
             isIconRight
             variant={hasActiveFilters(filters) ? "primary" : "secondary"}
-            onPress={() => openBottomSheet(<BudgetFilter />, 0)}
+            onPress={() => openBottomSheet(<BudgetFilter />)}
           />
         </View>
 
