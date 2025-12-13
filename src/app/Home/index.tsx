@@ -6,26 +6,23 @@ import { useFocusEffect, useNavigation } from "@react-navigation/native";
 import { styles } from "./styles";
 
 import { BudgetStatus } from "@/utils/BudgetStatus";
-import { BudgetSort, SortByDescription } from "@/utils/BudgetSort";
+
+import { useBottomSheetContext } from "@/context/bottomsheet.context";
+import { budgetsStorage, BudgetStorage } from "@/storage/budgetsStorage";
 
 import { useFilters } from "@/hooks/useFilters";
 
 import { Input } from "@/components/Input";
 import { Button } from "@/components/Button";
-import { Footer } from "@/components/Footer";
 import { Loading } from "@/components/Loading";
-import { Overlay } from "@/components/Overlay";
-import { Checkbox } from "@/components/Checkbox";
 import { BudgetCard } from "@/components/BudgetCard";
-import { RadioButton } from "@/components/RadioButton";
-import { StatusBadge } from "@/components/StatusBadge";
-import { budgetsStorage, BudgetStorage } from "@/storage/budgetsStorage";
+import { BudgetFilter } from "@/components/BudgetFilter";
 
 export function Home() {
   const [budgets, setBudgets] = useState<BudgetStorage[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const { navigate } = useNavigation();
-  const { getByFilters } = budgetsStorage;
+  const { openBottomSheet } = useBottomSheetContext();
   const {
     filters,
     draftFilters,
@@ -41,6 +38,8 @@ export function Home() {
   } = useFilters();
 
   const [debounceSearch] = useDebounce(filters.search, 300);
+
+  const { getByFilters } = budgetsStorage;
 
   const draftStatusCount = useMemo(() => {
     return budgets.reduce((acc, budget) => {
@@ -101,7 +100,7 @@ export function Home() {
             icon={{ name: "filter" }}
             isIconRight
             variant={hasActiveFilters(filters) ? "primary" : "secondary"}
-            onPress={handleOpenOverlay}
+            onPress={() => openBottomSheet(<BudgetFilter />, 0)}
           />
         </View>
 
@@ -129,63 +128,6 @@ export function Home() {
           />
         )}
       </View>
-
-      <Overlay
-        title="Filtrar e ordernar"
-        visible={isOpenOverlay}
-        onConfirm={() => {}}
-        onCancel={handleCloseOverlay}
-        content={
-          <>
-            <View style={styles.filterSection}>
-              <Text style={styles.filterLabel}>Status</Text>
-
-              <View style={styles.statusGroup}>
-                {Object.values(BudgetStatus).map((status) => (
-                  <View key={status}>
-                    <Checkbox
-                      checked={draftFilters.statuses!.includes(status)}
-                      onPress={() => toggleDraftStatus(status)}
-                    >
-                      <StatusBadge status={status} />
-                    </Checkbox>
-                  </View>
-                ))}
-              </View>
-            </View>
-
-            <View style={styles.filterSection}>
-              <Text style={styles.filterLabel}>Ordenação</Text>
-
-              <View style={styles.statusGroup}>
-                {Object.values(BudgetSort).map((item) => (
-                  <View key={item}>
-                    <RadioButton
-                      label={SortByDescription[item]}
-                      selected={draftFilters.sortBy === item}
-                      onPress={() => handleDraftSort(item)}
-                    />
-                  </View>
-                ))}
-              </View>
-            </View>
-          </>
-        }
-        footer={
-          <Footer>
-            <Button
-              title="Resetar filtros"
-              variant="secondary"
-              onPress={handleResetFilters}
-            />
-            <Button
-              title="Aplicar"
-              icon={{ name: "check" }}
-              onPress={handleApplyFilters}
-            />
-          </Footer>
-        }
-      />
     </View>
   );
 }

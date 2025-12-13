@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { Alert, Text, View } from "react-native";
+import { useNavigation } from "@react-navigation/native";
 
 import { styles } from "./styles";
 
@@ -7,18 +8,18 @@ import { BudgetStatus } from "@/utils/BudgetStatus";
 import { numberToCurrency } from "@/utils/numberToCurrency";
 
 import { BudgetService } from "@/storage/budgetsStorage";
+import { useBottomSheetContext } from "@/context/bottomsheet.context";
 
 import { Input } from "@/components/Input";
 import { Button } from "@/components/Button";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
-import { Overlay } from "@/components/Overlay";
 import { RadioButton } from "@/components/RadioButton";
 import { SectionInfo } from "@/components/SectionInfo";
 import { ServiceCard } from "@/components/ServiceCard";
 import { StatusBadge } from "@/components/StatusBadge";
-import { QuantityButton } from "@/components/QuantityButton";
 import { ScreenWithFooter } from "@/components/ScreenWithFooter";
+import { NewService } from "@/components/NewService";
 
 export function NewBudget() {
   const [status, setStatus] = useState(BudgetStatus.DRAFT);
@@ -33,6 +34,8 @@ export function NewBudget() {
   const [discountValue, setDiscountValue] = useState(0);
   const [subtotal, setSubtotal] = useState(0);
   const [isOpenOverlay, setIsOpenOverlay] = useState(false);
+  const { goBack } = useNavigation();
+  const { openBottomSheet } = useBottomSheetContext();
 
   function handleCloseOverlay() {
     setIsOpenOverlay(false);
@@ -95,7 +98,7 @@ export function NewBudget() {
       <ScreenWithFooter
         footer={
           <Footer>
-            <Button title="Cancelar" variant="secondary" />
+            <Button title="Cancelar" variant="secondary" onPress={goBack} />
             <Button title="Salvar" icon={{ name: "check" }} />
           </Footer>
         }
@@ -152,7 +155,7 @@ export function NewBudget() {
                   title="Adicionar serviço"
                   variant="secondary"
                   icon={{ name: "plus" }}
-                  onPress={() => setIsOpenOverlay(true)}
+                  onPress={() => openBottomSheet(<NewService />, 0)}
                 />
               </>
             }
@@ -231,59 +234,6 @@ export function NewBudget() {
           />
         </View>
       </ScreenWithFooter>
-
-      <Overlay
-        title="Serviço"
-        visible={isOpenOverlay}
-        onConfirm={() => {}}
-        onCancel={handleCloseOverlay}
-        content={
-          <>
-            <Input
-              placeholder="Serviço prestado"
-              onChangeText={setServiceTitle}
-              value={serviceTitle}
-            />
-
-            <Input
-              isTextArea
-              placeholder="Descrição do serviço"
-              onChangeText={setServiceDescription}
-              value={serviceDescription}
-            />
-
-            <View style={styles.amountGroup}>
-              <Input
-                placeholder="0,00"
-                prefix="R$"
-                containerStyle={{ flex: 1 }}
-                onChangeText={(value) => setPrice(Number(value))}
-                value={price.toString()}
-              />
-              <QuantityButton
-                value={quantity}
-                onIncrement={handleIncrementQuantity}
-                onDecrement={handleDecrementQuantity}
-              />
-            </View>
-          </>
-        }
-        footer={
-          <Footer>
-            <Button
-              icon={{ name: "trash" }}
-              variant="danger"
-              onPress={() => {}}
-            />
-
-            <Button
-              title="Salvar"
-              icon={{ name: "check" }}
-              onPress={handleAddService}
-            />
-          </Footer>
-        }
-      />
     </View>
   );
 }
