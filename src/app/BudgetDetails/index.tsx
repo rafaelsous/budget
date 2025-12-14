@@ -13,12 +13,13 @@ import { ServiceCard } from "@/components/ServiceCard";
 import { StatusBadge } from "@/components/StatusBadge";
 import { ScreenWithFooter } from "@/components/ScreenWithFooter";
 import { BudgetSummaryCard } from "@/components/BudgetSummaryCard";
+import { BudgetService } from "@/storage/budgetsStorage";
 
 export function BudgetDetails() {
   const { params } = useRoute();
   const { id } = params as { id: string };
 
-  const budget = budgets[Number(id) - 1];
+  const budget = budgets[0];
 
   return (
     <View style={styles.container}>
@@ -49,12 +50,7 @@ export function BudgetDetails() {
           <SectionInfo
             title="Serviços inclusos"
             icon="note-with-text"
-            content={
-              <>
-                <ServiceCard isRead />
-                <ServiceCard isRead />
-              </>
-            }
+            content={<ServiceCard data={{} as BudgetService} isRead />}
           />
         </View>
       </ScreenWithFooter>

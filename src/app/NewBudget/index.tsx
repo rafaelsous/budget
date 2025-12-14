@@ -7,7 +7,7 @@ import { styles } from "./styles";
 import { BudgetStatus } from "@/utils/BudgetStatus";
 import { numberToCurrency } from "@/utils/numberToCurrency";
 
-import { BudgetService } from "@/storage/budgetsStorage";
+import { budgetsStorage, BudgetStorage } from "@/storage/budgetsStorage";
 import { useBottomSheetContext } from "@/context/bottomsheet.context";
 
 import { Input } from "@/components/Input";
@@ -22,74 +22,72 @@ import { ScreenWithFooter } from "@/components/ScreenWithFooter";
 import { NewService } from "@/components/NewService";
 
 export function NewBudget() {
-  const [status, setStatus] = useState(BudgetStatus.DRAFT);
-  const [services, setServices] = useState<BudgetService[]>([]);
-  const [serviceTitle, setServiceTitle] = useState("Design de interfaces 2");
-  const [serviceDescription, setServiceDescription] = useState(
-    "Criação de wireframes e protótipos para o novo app mobile"
-  );
-  const [quantity, setQuantity] = useState(1);
-  const [price, setPrice] = useState(3847.5);
-  const [discountPercent, setDiscountPercent] = useState(0);
+  const [budget, setBudget] = useState<BudgetStorage>({
+    id: "",
+    title: "",
+    customer: "",
+    status: BudgetStatus.DRAFT,
+    services: [],
+    discountPercent: 0,
+    createdAt: new Date(),
+    updatedAt: new Date(),
+  });
   const [discountValue, setDiscountValue] = useState(0);
   const [subtotal, setSubtotal] = useState(0);
-  const [isOpenOverlay, setIsOpenOverlay] = useState(false);
-  const { goBack } = useNavigation();
+
   const { openBottomSheet } = useBottomSheetContext();
+  const { goBack } = useNavigation();
 
-  function handleCloseOverlay() {
-    setIsOpenOverlay(false);
+  const { add } = budgetsStorage;
+
+  function setBudgetData(key: keyof BudgetStorage, value: any) {
+    setBudget((prevState) => ({
+      ...prevState,
+      [key]: value,
+    }));
   }
 
-  function handleIncrementQuantity() {
-    setQuantity(quantity + 1);
-  }
-
-  function handleDecrementQuantity() {
-    setQuantity(quantity > 1 ? quantity - 1 : 1);
-  }
-
-  function handleAddService() {
-    if (serviceTitle.trim().length === 0) {
-      return Alert.alert("Erro", "O título do serviço é obrigatório.");
+  async function handleAddBudget() {
+    if (budget.title.trim().length === 0) {
+      return Alert.alert("Erro", "Informe o título do orçamento.");
     }
 
-    const serviceAlreadyExists = services.find(
-      (service) => service.title.toLowerCase() === serviceTitle.toLowerCase()
-    );
-
-    if (serviceAlreadyExists) {
-      return Alert.alert("Erro", "Já existe um serviço com esse título.");
+    if (budget.customer.trim().length === 0) {
+      return Alert.alert("Erro", "Informe o cliente para o orçamento.");
     }
 
-    if (price <= 0) {
-      return Alert.alert("Erro", "O preço do serviço deve ser maior que zero.");
+    // if (budget.services.length === 0) {
+    //   return Alert.alert(
+    //     "Erro",
+    //     "Adicione pelo menos um serviço ao orçamento."
+    //   );
+    // }
+
+    if (budget.discountPercent! < 0 || budget.discountPercent! > 100) {
+      return Alert.alert("Erro", "O desconto deve estar entre 0% e 100%.");
     }
 
-    const newService: BudgetService = {
+    setBudget((prevState) => ({
+      ...prevState,
       id: Math.random().toString(36).substring(2),
-      title: serviceTitle,
-      description: serviceDescription,
-      price,
-      quantity,
-    };
+    }));
 
-    setServices([...services, newService]);
-    handleCloseOverlay();
+    await add(budget);
+    goBack();
   }
 
   useEffect(() => {
-    const subtotalCalculated = services.reduce((acc, service) => {
+    const subtotalCalculated = budget.services.reduce((acc, service) => {
       return acc + service.price * service.quantity;
     }, 0);
 
     setSubtotal(subtotalCalculated);
-  }, [services]);
+  }, [budget.services]);
 
   useEffect(() => {
-    const discountCalculated = (subtotal * discountPercent) / 100;
+    const discountCalculated = (subtotal * budget.discountPercent!) / 100;
     setDiscountValue(discountCalculated);
-  }, [discountPercent, subtotal]);
+  }, [budget.discountPercent, subtotal]);
 
   return (
     <View style={styles.container}>
@@ -99,7 +97,12 @@ export function NewBudget() {
         footer={
           <Footer>
             <Button title="Cancelar" variant="secondary" onPress={goBack} />
-            <Button title="Salvar" icon={{ name: "check" }} />
+
+            <Button
+              title="Salvar"
+              icon={{ name: "check" }}
+              onPress={handleAddBudget}
+            />
           </Footer>
         }
       >
@@ -109,8 +112,15 @@ export function NewBudget() {
             title="Informações gerais"
             content={
               <>
-                <Input placeholder="Título" />
-                <Input placeholder="Cliente" />
+                <Input
+                  placeholder="Título"
+                  onChangeText={(value) => setBudgetData("title", value)}
+                />
+
+                <Input
+                  placeholder="Cliente"
+                  onChangeText={(value) => setBudgetData("customer", value)}
+                />
               </>
             }
           />
@@ -123,8 +133,8 @@ export function NewBudget() {
                 {Object.values(BudgetStatus).map((item) => (
                   <View key={item} style={styles.statusItem}>
                     <RadioButton
-                      selected={status === item}
-                      onPress={() => setStatus(item)}
+                      selected={budget.status === item}
+                      onPress={() => setBudgetData("status", item)}
                     >
                       <StatusBadge status={item} />
                     </RadioButton>
@@ -139,8 +149,8 @@ export function NewBudget() {
             title="Serviços inclusos"
             content={
               <>
-                {services.length > 0 ? (
-                  services.map((service) => (
+                {budget.services.length > 0 ? (
+                  budget.services.map((service) => (
                     <ServiceCard key={service.id} data={service} />
                   ))
                 ) : (
@@ -171,7 +181,7 @@ export function NewBudget() {
 
                   <View style={styles.subtotalGroup}>
                     <Text style={styles.totalItens}>
-                      {services.length} itens
+                      {budget.services.length} itens
                     </Text>
                     <Text style={styles.subtotalCurrency}>
                       R${" "}
@@ -195,12 +205,12 @@ export function NewBudget() {
                       }}
                       maxLength={2}
                       onChangeText={(value) =>
-                        setDiscountPercent(Number(value))
+                        setBudgetData("discountPercent", Number(value))
                       }
                     />
                   </View>
 
-                  {discountPercent > 0 && (
+                  {budget.discountPercent! > 0 && (
                     <Text style={styles.discountCurrency}>
                       - R${" "}
                       <Text style={styles.discountValue}>
@@ -216,7 +226,7 @@ export function NewBudget() {
                 <Text style={styles.footerLabel}>Valor total</Text>
 
                 <View style={styles.totalGroup}>
-                  {discountPercent > 0 && (
+                  {budget.discountPercent! > 0 && (
                     <Text style={styles.discountTotal}>
                       R$ {numberToCurrency(subtotal, true)}
                     </Text>
