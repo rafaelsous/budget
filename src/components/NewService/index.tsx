@@ -15,15 +15,21 @@ import { Button } from "../Button";
 import { Footer } from "../Footer";
 import { QuantityButton } from "../QuantityButton";
 import { BottomSheetInput } from "../BottomSheetInput";
+import CurrencyInput from "react-native-currency-input";
+import { BottomSheetTextInput } from "@gorhom/bottom-sheet";
 
-export function NewService() {
-  const [services, setServices] = useState<BudgetService[]>([]);
-  const [serviceTitle, setServiceTitle] = useState("Design de interfaces 2");
-  const [serviceDescription, setServiceDescription] = useState(
-    "Criação de wireframes e protótipos para o novo app mobile"
-  );
+type Props = {
+  services: BudgetService[];
+  onChangeServices: (services: BudgetService[]) => void;
+};
+
+export function NewService({ services, onChangeServices }: Readonly<Props>) {
+  const [isFocused, setIsFocused] = useState(false);
+  const [title, setTitle] = useState("");
+  const [description, setDescription] = useState("");
   const [quantity, setQuantity] = useState(1);
-  const [price, setPrice] = useState(3847.5);
+  const [price, setPrice] = useState(0);
+
   const { closeBottomSheet } = useBottomSheetContext();
   const { isKeyboardVisible } = useKeyboardVisible();
 
@@ -36,12 +42,12 @@ export function NewService() {
   }
 
   function handleAddService() {
-    if (serviceTitle.trim().length === 0) {
+    if (title.trim().length === 0) {
       return Alert.alert("Erro", "O título do serviço é obrigatório.");
     }
 
     const serviceAlreadyExists = services.find(
-      (service) => service.title.toLowerCase() === serviceTitle.toLowerCase()
+      (service) => service.title.toLowerCase() === title.toLowerCase()
     );
 
     if (serviceAlreadyExists) {
@@ -54,13 +60,13 @@ export function NewService() {
 
     const newService: BudgetService = {
       id: Math.random().toString(36).substring(2),
-      title: serviceTitle,
-      description: serviceDescription,
+      title: title,
+      description: description,
       price,
       quantity,
     };
 
-    setServices([...services, newService]);
+    onChangeServices([...services, newService]);
     closeBottomSheet();
   }
 
@@ -81,25 +87,33 @@ export function NewService() {
       <View style={styles.content}>
         <BottomSheetInput
           placeholder="Serviço prestado"
-          onChangeText={setServiceTitle}
-          value={serviceTitle}
+          onChangeText={setTitle}
+          value={title}
         />
 
         <BottomSheetInput
           isTextArea
           placeholder="Descrição do serviço"
-          onChangeText={setServiceDescription}
-          value={serviceDescription}
+          onChangeText={setDescription}
+          value={description}
         />
 
         <View style={styles.amountGroup}>
-          <Input
-            placeholder="0,00"
-            prefix="R$"
-            containerStyle={{ flex: 1 }}
-            onChangeText={(value) => setPrice(Number(value))}
-            value={price.toString()}
-          />
+          <View style={[styles.inputContainer, isFocused && styles.focused]}>
+            <CurrencyInput
+              style={styles.input}
+              value={price}
+              prefix="R$ "
+              delimiter="."
+              separator=","
+              precision={2}
+              minValue={0}
+              onFocus={() => setIsFocused(true)}
+              onBlur={() => setIsFocused(false)}
+              onChangeValue={(value) => setPrice(value ?? 0)}
+              renderTextInput={(props) => <BottomSheetTextInput {...props} />}
+            />
+          </View>
 
           <QuantityButton
             value={quantity}

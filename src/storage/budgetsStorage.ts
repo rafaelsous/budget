@@ -59,7 +59,20 @@ async function add(newBudget: BudgetStorage): Promise<void> {
   await save(updatedBudgets);
 }
 
+async function findById(id: string): Promise<BudgetStorage> {
+  const storedBudgets = await get();
+
+  const budget = storedBudgets.find((budget) => budget.id === id);
+
+  if (!budget) {
+    throw new Error("Orçamento não existe.");
+  }
+
+  return budget;
+}
+
 export const budgetsStorage = {
   getByFilters,
   add,
+  findById,
 };

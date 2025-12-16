@@ -17,6 +17,7 @@ import { Button } from "@/components/Button";
 import { Loading } from "@/components/Loading";
 import { BudgetCard } from "@/components/BudgetCard";
 import { BudgetFilter } from "@/components/BudgetFilter";
+import AsyncStorage from "@react-native-async-storage/async-storage";
 
 export function Home() {
   const [budgets, setBudgets] = useState<BudgetStorage[]>([]);
@@ -49,6 +50,7 @@ export function Home() {
   }, [budgets]);
 
   async function fetchBudgets() {
+    // await AsyncStorage.clear();
     try {
       setIsLoading(true);
 

@@ -7,25 +7,26 @@ import { styles } from "./styles";
 import { BudgetStatus } from "@/utils/BudgetStatus";
 import { numberToCurrency } from "@/utils/numberToCurrency";
 
-import { budgetsStorage, BudgetStorage } from "@/storage/budgetsStorage";
 import { useBottomSheetContext } from "@/context/bottomsheet.context";
+
+import { budgetsStorage, BudgetStorage } from "@/storage/budgetsStorage";
 
 import { Input } from "@/components/Input";
 import { Button } from "@/components/Button";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
+import { NewService } from "@/components/NewService";
 import { RadioButton } from "@/components/RadioButton";
 import { SectionInfo } from "@/components/SectionInfo";
 import { ServiceCard } from "@/components/ServiceCard";
 import { StatusBadge } from "@/components/StatusBadge";
 import { ScreenWithFooter } from "@/components/ScreenWithFooter";
-import { NewService } from "@/components/NewService";
 
 export function NewBudget() {
   const [budget, setBudget] = useState<BudgetStorage>({
-    id: "",
-    title: "",
-    customer: "",
+    id: Math.random().toString(36).substring(2),
+    title: "Title",
+    customer: "Customer",
     status: BudgetStatus.DRAFT,
     services: [],
     discountPercent: 0,
@@ -56,21 +57,16 @@ export function NewBudget() {
       return Alert.alert("Erro", "Informe o cliente para o orçamento.");
     }
 
-    // if (budget.services.length === 0) {
-    //   return Alert.alert(
-    //     "Erro",
-    //     "Adicione pelo menos um serviço ao orçamento."
-    //   );
-    // }
+    if (budget.services.length === 0) {
+      return Alert.alert(
+        "Erro",
+        "Adicione pelo menos um serviço ao orçamento."
+      );
+    }
 
     if (budget.discountPercent! < 0 || budget.discountPercent! > 100) {
       return Alert.alert("Erro", "O desconto deve estar entre 0% e 100%.");
     }
-
-    setBudget((prevState) => ({
-      ...prevState,
-      id: Math.random().toString(36).substring(2),
-    }));
 
     await add(budget);
     goBack();
@@ -165,7 +161,16 @@ export function NewBudget() {
                   title="Adicionar serviço"
                   variant="secondary"
                   icon={{ name: "plus" }}
-                  onPress={() => openBottomSheet(<NewService />)}
+                  onPress={() =>
+                    openBottomSheet(
+                      <NewService
+                        services={budget.services}
+                        onChangeServices={(services) =>
+                          setBudgetData("services", services)
+                        }
+                      />
+                    )
+                  }
                 />
               </>
             }

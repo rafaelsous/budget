@@ -1,14 +1,16 @@
 import { Text, View } from "react-native";
 
+import theme from "@/theme";
 import { styles } from "./styles";
 
-import { Budget } from "@/utils/BudgetCreate";
+import { BudgetStorage } from "@/storage/budgetsStorage";
+
+import { formatDateTime } from "@/utils/formatDateTime";
 
 import { Icon } from "../Icon";
-import theme from "@/theme";
 
 type Props = {
-  data: Budget;
+  data: BudgetStorage;
 };
 
 export function BudgetSummaryCard({ data }: Readonly<Props>) {
@@ -31,14 +33,14 @@ export function BudgetSummaryCard({ data }: Readonly<Props>) {
           <View style={styles.infoGroup}>
             <Text style={styles.label}>Criado em</Text>
             <Text style={styles.value}>
-              {data.createdAt.toLocaleDateString()}
+              {formatDateTime(data.createdAt, "date")}
             </Text>
           </View>
 
           <View style={styles.infoGroup}>
             <Text style={styles.label}>Atualizado em</Text>
             <Text style={styles.value}>
-              {data.createdAt.toLocaleDateString()}
+              {formatDateTime(data.updatedAt, "date")}
             </Text>
           </View>
         </View>

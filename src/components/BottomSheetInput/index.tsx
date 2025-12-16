@@ -4,6 +4,7 @@ import { BottomSheetTextInput } from "@gorhom/bottom-sheet";
 
 import { styles } from "./styles";
 import { BottomSheetTextInputProps } from "@gorhom/bottom-sheet/lib/typescript/components/bottomSheetTextInput";
+import theme from "@/theme";
 
 type Props = BottomSheetTextInputProps & {
   isTextArea?: boolean;
@@ -30,6 +31,7 @@ export function BottomSheetInput({
         multiline={isTextArea}
         numberOfLines={isTextArea ? 4 : 1}
         textAlignVertical={isTextArea ? "top" : "center"}
+        placeholderTextColor={theme.COLORS.GRAY_500}
         {...rest}
       />
     </View>

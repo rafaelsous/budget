@@ -16,6 +16,9 @@ export const styles = StyleSheet.create({
   input: {
     flex: 1,
     height: 56,
+    fontFamily: theme.FONT_FAMILY.REGULAR,
+    fontSize: theme.FONT_SIZE.MD,
+    color: theme.COLORS.GRAY_700,
   },
   focused: {
     borderColor: theme.COLORS.PURPLE_BASE,

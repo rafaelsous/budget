@@ -1,25 +1,55 @@
-import { View } from "react-native";
+import { Alert, View } from "react-native";
+import { useEffect, useState } from "react";
 import { useRoute } from "@react-navigation/native";
 
 import { styles } from "./styles";
 
-import { budgets } from "@/utils/budgetData";
+import { budgetsStorage, BudgetStorage } from "@/storage/budgetsStorage";
 
 import { Button } from "@/components/Button";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
+import { Loading } from "@/components/Loading";
 import { SectionInfo } from "@/components/SectionInfo";
 import { ServiceCard } from "@/components/ServiceCard";
 import { StatusBadge } from "@/components/StatusBadge";
 import { ScreenWithFooter } from "@/components/ScreenWithFooter";
 import { BudgetSummaryCard } from "@/components/BudgetSummaryCard";
-import { BudgetService } from "@/storage/budgetsStorage";
 
 export function BudgetDetails() {
+  const [budget, setBudget] = useState<BudgetStorage | null>(null);
+  const [isLoading, setIsLoading] = useState(false);
+
   const { params } = useRoute();
   const { id } = params as { id: string };
 
-  const budget = budgets[0];
+  const { findById } = budgetsStorage;
+
+  async function getDetails() {
+    try {
+      setIsLoading(true);
+
+      const data = await findById(id);
+
+      setBudget(data);
+    } catch (error) {
+      console.log(error);
+      Alert.alert(
+        "Orçamento",
+        "Não foi possível carregar os detalhes do orçamento."
+      );
+    } finally {
+      setIsLoading(false);
+    }
+  }
+
+  useEffect(() => {
+    getDetails();
+  }, [id]);
+
+  if (isLoading || !budget) {
+    return <Loading />;
+  }
 
   return (
     <View style={styles.container}>
@@ -50,7 +80,9 @@ export function BudgetDetails() {
           <SectionInfo
             title="Serviços inclusos"
             icon="note-with-text"
-            content={<ServiceCard data={{} as BudgetService} isRead />}
+            content={budget.services.map((service) => (
+              <ServiceCard key={service.id} data={service} isRead />
+            ))}
           />
         </View>
       </ScreenWithFooter>
