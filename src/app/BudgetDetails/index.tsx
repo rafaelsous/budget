@@ -10,11 +10,9 @@ import { Button } from "@/components/Button";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { Loading } from "@/components/Loading";
-import { SectionInfo } from "@/components/SectionInfo";
-import { ServiceCard } from "@/components/ServiceCard";
 import { StatusBadge } from "@/components/StatusBadge";
 import { ScreenWithFooter } from "@/components/ScreenWithFooter";
-import { BudgetSummaryCard } from "@/components/BudgetSummaryCard";
+import { ServiceListCard } from "@/components/ServiceListCard";
 
 export function BudgetDetails() {
   const [budget, setBudget] = useState<BudgetStorage | null>(null);
@@ -74,17 +72,7 @@ export function BudgetDetails() {
           </Footer>
         }
       >
-        <View style={styles.content}>
-          <BudgetSummaryCard data={budget} />
-
-          <SectionInfo
-            title="Serviços inclusos"
-            icon="note-with-text"
-            content={budget.services.map((service) => (
-              <ServiceCard key={service.id} data={service} isRead />
-            ))}
-          />
-        </View>
+        <ServiceListCard data={budget} />
       </ScreenWithFooter>
     </View>
   );

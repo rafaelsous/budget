@@ -10,7 +10,6 @@ import { useKeyboardVisible } from "@/hooks/useKeyboardVisible";
 import { useBottomSheetContext } from "@/context/bottomsheet.context";
 
 import { Icon } from "../Icon";
-import { Input } from "../Input";
 import { Button } from "../Button";
 import { Footer } from "../Footer";
 import { QuantityButton } from "../QuantityButton";
