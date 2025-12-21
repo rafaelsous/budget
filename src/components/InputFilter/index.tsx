@@ -10,7 +10,7 @@ import { Button } from "../Button";
 import { BudgetFilter } from "../BudgetFilter";
 
 export function InputFilter() {
-  const { filters, handleApplyFilters } = useBudgetContext();
+  const { filters, handleFilters } = useBudgetContext();
   const { openBottomSheet } = useBottomSheetContext();
 
   return (
@@ -20,7 +20,7 @@ export function InputFilter() {
         placeholder="Título ou cliente"
         containerStyle={{ flex: 1 }}
         onChangeText={(value) => {
-          handleApplyFilters({
+          handleFilters({
             key: "search",
             value,
           });

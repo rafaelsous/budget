@@ -7,9 +7,8 @@ import {
   useState,
 } from "react";
 
+import { BudgetStatus } from "@/utils/BudgetStatus";
 import { BudgetFilters } from "@/utils/BudgetFilters";
-
-import { useBottomSheetContext } from "./bottomsheet.context";
 
 import { budgetsStorage, BudgetStorage } from "@/storage/budgetsStorage";
 
@@ -19,10 +18,16 @@ export const FILTER_DEFAULT_VALUES = {
   sortBy: undefined,
 };
 
+type DraftFilters = Omit<BudgetFilters, "search">;
+
 type BudgetContextType = {
   budgets: BudgetStorage[];
   filters: BudgetFilters;
-  handleApplyFilters: (params: HandleFilterParams) => void;
+  draftFilters: DraftFilters;
+  handleFilters: (params: HandleFilterParams) => void;
+  handleStatusFilter: (status: BudgetStatus) => void;
+  handleApplyFilters: () => void;
+  handleResetFilters: () => void;
 };
 
 type HandleFilterParams = {
@@ -37,9 +42,9 @@ export function BudgetContextProvider({
 }: Readonly<React.PropsWithChildren>) {
   const [budgets, setBudgets] = useState<BudgetStorage[]>([]);
   const [filters, setFilters] = useState<BudgetFilters>(FILTER_DEFAULT_VALUES);
+  const [draftFilters, setDraftFilters] = useState<DraftFilters>(filters);
 
   const { getByFilters } = budgetsStorage;
-  const { closeBottomSheet } = useBottomSheetContext();
 
   const [search] = useDebounce(filters.search, 500);
 
@@ -52,16 +57,33 @@ export function BudgetContextProvider({
     setBudgets(data);
   }, [search, filters.sortBy, filters.statuses]);
 
-  function handleApplyFilters({ key, value }: HandleFilterParams) {
+  function handleFilters({ key, value }: HandleFilterParams) {
     setFilters((prev) => ({
       ...prev,
       [key]: value,
     }));
   }
 
+  function handleStatusFilter(status: BudgetStatus) {
+    setDraftFilters((prev) => ({
+      ...prev,
+      statuses: prev.statuses.includes(status)
+        ? prev.statuses.filter((s) => s !== status)
+        : [...prev.statuses, status],
+    }));
+  }
+
+  function handleApplyFilters() {
+    setFilters((prev) => ({
+      ...prev,
+      statuses: draftFilters.statuses,
+      sortBy: draftFilters.sortBy,
+    }));
+  }
+
   function handleResetFilters() {
+    setDraftFilters(FILTER_DEFAULT_VALUES);
     setFilters(FILTER_DEFAULT_VALUES);
-    closeBottomSheet();
   }
 
   useEffect(() => {
@@ -73,7 +95,11 @@ export function BudgetContextProvider({
       value={{
         budgets,
         filters,
+        draftFilters,
+        handleFilters,
+        handleStatusFilter,
         handleApplyFilters,
+        handleResetFilters,
       }}
     >
       {children}
