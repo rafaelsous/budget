@@ -33,13 +33,6 @@ export const styles = StyleSheet.create({
     fontSize: theme.FONT_SIZE.SM,
     color: theme.COLORS.GRAY_500,
   },
-  filter: {
-    marginTop: 24,
-    flexDirection: "row",
-    alignItems: "center",
-    justifyContent: "space-between",
-    gap: 8,
-  },
   filterSection: {
     gap: 16,
   },

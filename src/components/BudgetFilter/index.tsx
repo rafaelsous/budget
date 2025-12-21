@@ -19,13 +19,7 @@ import { StatusBadge } from "../StatusBadge";
 export function BudgetFilter() {
   const { closeBottomSheet } = useBottomSheetContext();
   const {
-    filters,
     draftFilters,
-    isOpenOverlay,
-    handleOpenOverlay,
-    handleCloseOverlay,
-    hasActiveFilters,
-    handleSearchChange,
     toggleDraftStatus,
     handleDraftSort,
     handleApplyFilters,

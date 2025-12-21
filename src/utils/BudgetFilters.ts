@@ -2,7 +2,7 @@ import { BudgetSort } from "./BudgetSort";
 import { BudgetStatus } from "./BudgetStatus";
 
 export type BudgetFilters = {
-  statuses?: BudgetStatus[];
+  statuses: BudgetStatus[];
   search?: string;
   sortBy?: BudgetSort;
 };

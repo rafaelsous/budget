@@ -40,9 +40,7 @@ export function BottomSheetContextProvider({
         setContent(newContent);
 
         requestAnimationFrame(() => {
-          setTimeout(() => {
-            bottomSheetRef.current?.expand();
-          }, 100);
+          bottomSheetRef.current?.expand();
         });
       });
     },

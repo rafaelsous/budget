@@ -1,4 +1,8 @@
-import { useState } from "react";
+import { useCallback, useState } from "react";
+
+import { budgetsStorage } from "@/storage/budgetsStorage";
+
+import { useBottomSheetContext } from "@/context/bottomsheet.context";
 
 import { BudgetSort } from "@/utils/BudgetSort";
 import { BudgetStatus } from "@/utils/BudgetStatus";
@@ -14,28 +18,24 @@ export function useFilters() {
   const [filters, setFilters] = useState<BudgetFilters>(FILTER_DEFAULT_VALUES);
   const [draftFilters, setDraftFilters] =
     useState<Omit<BudgetFilters, "search">>(filters);
-  const [isOpenOverlay, setIsOpenOverlay] = useState(false);
+  const [hasActiveFilter, setHasActiveFilter] = useState(false);
 
-  function handleOpenOverlay() {
-    setDraftFilters({
-      statuses: filters.statuses,
-      sortBy: filters.sortBy,
-    });
+  const { closeBottomSheet } = useBottomSheetContext();
 
-    setIsOpenOverlay(true);
-  }
+  const { getByFilters } = budgetsStorage;
 
-  function handleCloseOverlay() {
-    setIsOpenOverlay(false);
-  }
+  const fetchBudgets = useCallback(async () => {
+    console.log("Filtering...");
 
-  function hasActiveFilters(filters: BudgetFilters): boolean {
-    return (
+    setHasActiveFilter(
       filters.search!.trim().length > 0 ||
-      filters.statuses!.length > 0 ||
-      filters.sortBy !== undefined
+        filters.statuses.length > 0 ||
+        filters.sortBy != undefined
     );
-  }
+    const data = await getByFilters(filters);
+
+    return data;
+  }, [filters.search, draftFilters.sortBy, draftFilters.statuses]);
 
   function handleSearchChange(search: string) {
     setFilters((prev) => ({ ...prev, search }));
@@ -44,9 +44,9 @@ export function useFilters() {
   function toggleDraftStatus(status: BudgetStatus) {
     setDraftFilters((prev) => ({
       ...prev,
-      statuses: prev.statuses!.includes(status)
-        ? prev.statuses!.filter((s) => s !== status)
-        : [...prev.statuses!, status],
+      statuses: prev.statuses.includes(status)
+        ? prev.statuses.filter((s) => s !== status)
+        : [...prev.statuses, status],
     }));
   }
 
@@ -58,33 +58,33 @@ export function useFilters() {
   }
 
   function handleApplyFilters() {
+    console.log(filters);
+    console.log(draftFilters);
+
     setFilters((prev) => ({
       ...prev,
       statuses: draftFilters.statuses,
       sortBy: draftFilters.sortBy,
     }));
 
-    setIsOpenOverlay(false);
+    closeBottomSheet();
   }
 
   function handleResetFilters() {
     setFilters(FILTER_DEFAULT_VALUES);
     setDraftFilters(FILTER_DEFAULT_VALUES);
 
-    setIsOpenOverlay(false);
+    closeBottomSheet();
   }
 
   return {
+    fetchBudgets,
+
     // estado principal
     filters,
 
     // input
     handleSearchChange,
-
-    // overlay
-    isOpenOverlay,
-    handleOpenOverlay,
-    handleCloseOverlay,
 
     // draft (overlay)
     draftFilters,
@@ -96,6 +96,6 @@ export function useFilters() {
     handleResetFilters,
 
     // ui
-    hasActiveFilters,
+    hasActiveFilter,
   };
 }

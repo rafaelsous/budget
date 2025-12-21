@@ -11,6 +11,7 @@ import { Routes } from "@/routes";
 
 import { Loading } from "@/components/Loading";
 import { StatusBar } from "react-native";
+import { BudgetContextProvider } from "@/context/budget.context";
 
 export default function App() {
   const [fontsLoaded] = useFonts({
@@ -21,15 +22,17 @@ export default function App() {
   return fontsLoaded ? (
     <SafeAreaProvider>
       <GestureHandlerRootView style={{ flex: 1 }}>
-        <BottomSheetContextProvider>
-          <StatusBar
-            barStyle="dark-content"
-            backgroundColor="transparent"
-            translucent
-          />
+        <BudgetContextProvider>
+          <BottomSheetContextProvider>
+            <StatusBar
+              barStyle="dark-content"
+              backgroundColor="transparent"
+              translucent
+            />
 
-          <Routes />
-        </BottomSheetContextProvider>
+            <Routes />
+          </BottomSheetContextProvider>
+        </BudgetContextProvider>
       </GestureHandlerRootView>
     </SafeAreaProvider>
   ) : (

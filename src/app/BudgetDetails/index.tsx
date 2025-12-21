@@ -11,8 +11,8 @@ import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { Loading } from "@/components/Loading";
 import { StatusBadge } from "@/components/StatusBadge";
-import { ScreenWithFooter } from "@/components/ScreenWithFooter";
 import { ServiceListCard } from "@/components/ServiceListCard";
+import { ScreenWithFooter } from "@/components/ScreenWithFooter";
 
 export function BudgetDetails() {
   const [budget, setBudget] = useState<BudgetStorage | null>(null);
