@@ -4,6 +4,7 @@ import {
   useCallback,
   useContext,
   useEffect,
+  useMemo,
   useState,
 } from "react";
 
@@ -11,7 +12,11 @@ import { BudgetSort } from "@/utils/BudgetSort";
 import { BudgetStatus } from "@/utils/BudgetStatus";
 import { BudgetFilters } from "@/utils/BudgetFilters";
 
-import { BudgetResponse, budgetsStorage } from "@/storage/budgetsStorage";
+import {
+  BudgetResponse,
+  budgetsStorage,
+  BudgetStorage,
+} from "@/storage/budgetsStorage";
 
 export const FILTER_DEFAULT_VALUES = {
   statuses: [],
@@ -25,6 +30,8 @@ type BudgetContextType = {
   budgets: BudgetResponse[];
   filters: BudgetFilters;
   draftFilters: DraftFilters;
+  draftStatusCount: number;
+  createBudget: (budget: BudgetStorage) => Promise<void>;
   handleFilters: (params: HandleFilterParams) => void;
   handleStatusFilter: (status: BudgetStatus) => void;
   handleSortFilter: (sort: BudgetSort) => void;
@@ -45,8 +52,9 @@ export function BudgetContextProvider({
   const [budgets, setBudgets] = useState<BudgetResponse[]>([]);
   const [filters, setFilters] = useState<BudgetFilters>(FILTER_DEFAULT_VALUES);
   const [draftFilters, setDraftFilters] = useState<DraftFilters>(filters);
+  const [draftStatusCount, setDraftStatusCount] = useState(0);
 
-  const { getByFilters } = budgetsStorage;
+  const { getByFilters, add } = budgetsStorage;
 
   const [search] = useDebounce(filters.search, 500);
 
@@ -58,6 +66,20 @@ export function BudgetContextProvider({
 
     setBudgets(data);
   }, [search, filters.sortBy, filters.statuses]);
+
+  async function createBudget(budget: BudgetStorage) {
+    await add(budget);
+    await refreshBudgets();
+  }
+
+  const refreshBudgets = useCallback(async () => {
+    const data = await getByFilters({
+      ...filters,
+      search,
+    });
+
+    setBudgets(data);
+  }, [filters]);
 
   function handleFilters({ key, value }: HandleFilterParams) {
     setFilters((prev) => ({
@@ -95,6 +117,15 @@ export function BudgetContextProvider({
     setFilters(FILTER_DEFAULT_VALUES);
   }
 
+  useMemo(() => {
+    const total = budgets.reduce((acc, budget) => {
+      if (budget.status === BudgetStatus.DRAFT) acc++;
+      return acc;
+    }, 0);
+
+    setDraftStatusCount(total);
+  }, [budgets]);
+
   useEffect(() => {
     fetchBudgets();
   }, [fetchBudgets]);
@@ -105,6 +136,8 @@ export function BudgetContextProvider({
         budgets,
         filters,
         draftFilters,
+        draftStatusCount,
+        createBudget,
         handleFilters,
         handleStatusFilter,
         handleSortFilter,

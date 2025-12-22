@@ -9,7 +9,7 @@ import { numberToCurrency } from "@/utils/numberToCurrency";
 
 import { useBottomSheetContext } from "@/context/bottomsheet.context";
 
-import { budgetsStorage, BudgetStorage } from "@/storage/budgetsStorage";
+import { BudgetStorage } from "@/storage/budgetsStorage";
 
 import { Input } from "@/components/Input";
 import { Button } from "@/components/Button";
@@ -21,6 +21,7 @@ import { SectionInfo } from "@/components/SectionInfo";
 import { ServiceCard } from "@/components/ServiceCard";
 import { StatusBadge } from "@/components/StatusBadge";
 import { ScreenWithFooter } from "@/components/ScreenWithFooter";
+import { useBudgetContext } from "@/context/budget.context";
 
 export function NewBudget() {
   const [budget, setBudget] = useState<BudgetStorage>({
@@ -36,10 +37,10 @@ export function NewBudget() {
   const [discountValue, setDiscountValue] = useState(0);
   const [subtotal, setSubtotal] = useState(0);
 
-  const { openBottomSheet } = useBottomSheetContext();
   const { goBack } = useNavigation();
 
-  const { add } = budgetsStorage;
+  const { createBudget } = useBudgetContext();
+  const { openBottomSheet } = useBottomSheetContext();
 
   function setBudgetData(key: keyof BudgetStorage, value: any) {
     setBudget((prevState) => ({
@@ -49,27 +50,35 @@ export function NewBudget() {
   }
 
   async function handleAddBudget() {
-    if (budget.title.trim().length === 0) {
-      return Alert.alert("Erro", "Informe o título do orçamento.");
-    }
+    try {
+      if (budget.title.trim().length === 0) {
+        return Alert.alert("Erro", "Informe o título do orçamento.");
+      }
 
-    if (budget.customer.trim().length === 0) {
-      return Alert.alert("Erro", "Informe o cliente para o orçamento.");
-    }
+      if (budget.customer.trim().length === 0) {
+        return Alert.alert("Erro", "Informe o cliente para o orçamento.");
+      }
 
-    if (budget.services.length === 0) {
-      return Alert.alert(
-        "Erro",
-        "Adicione pelo menos um serviço ao orçamento."
+      if (budget.services.length === 0) {
+        return Alert.alert(
+          "Erro",
+          "Adicione pelo menos um serviço ao orçamento."
+        );
+      }
+
+      if (budget.discountPercent! < 0 || budget.discountPercent! > 100) {
+        return Alert.alert("Erro", "O desconto deve estar entre 0% e 100%.");
+      }
+
+      await createBudget(budget);
+      goBack();
+    } catch (error) {
+      console.log(error);
+      Alert.alert(
+        "Novo Orçamento",
+        "Não foi possível cadastrar novo orçamento."
       );
     }
-
-    if (budget.discountPercent! < 0 || budget.discountPercent! > 100) {
-      return Alert.alert("Erro", "O desconto deve estar entre 0% e 100%.");
-    }
-
-    await add(budget);
-    goBack();
   }
 
   useEffect(() => {

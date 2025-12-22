@@ -1,10 +1,7 @@
-import { useMemo } from "react";
 import { FlatList, Text, View } from "react-native";
 import { useNavigation } from "@react-navigation/native";
 
 import { styles } from "./styles";
-
-import { BudgetStatus } from "@/utils/BudgetStatus";
 
 import { useBudgetContext } from "@/context/budget.context";
 
@@ -14,16 +11,9 @@ import { BudgetCard } from "@/components/BudgetCard";
 import { InputFilter } from "@/components/InputFilter";
 
 export function Home() {
-  const { budgets } = useBudgetContext();
+  const { budgets, draftStatusCount } = useBudgetContext();
 
   const { navigate } = useNavigation();
-
-  const draftStatusCount = useMemo(() => {
-    return budgets.reduce((acc, budget) => {
-      if (budget.status === BudgetStatus.DRAFT) acc++;
-      return acc;
-    }, 0);
-  }, [budgets]);
 
   return (
     <View style={styles.container}>
