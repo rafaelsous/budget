@@ -97,8 +97,18 @@ async function findById(id: string): Promise<BudgetResponse> {
   return budget;
 }
 
+async function remove(removedBudgetId: string): Promise<void> {
+  const storedBudgets = await get();
+
+  const updatedBudgets = storedBudgets.filter(
+    (budget) => budget.id !== removedBudgetId
+  );
+  await save(updatedBudgets);
+}
+
 export const budgetsStorage = {
-  getByFilters,
   add,
+  remove,
   findById,
+  getByFilters,
 };
