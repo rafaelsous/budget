@@ -32,6 +32,7 @@ type BudgetContextType = {
   draftFilters: DraftFilters;
   draftStatusCount: number;
   createBudget: (budget: BudgetStorage) => Promise<void>;
+  findBudgetById: (budgetId: string) => Promise<BudgetResponse>;
   removeBudget: (budgetId: string) => Promise<void>;
   handleFilters: (params: HandleFilterParams) => void;
   handleStatusFilter: (status: BudgetStatus) => void;
@@ -55,7 +56,7 @@ export function BudgetContextProvider({
   const [draftFilters, setDraftFilters] = useState<DraftFilters>(filters);
   const [draftStatusCount, setDraftStatusCount] = useState(0);
 
-  const { getByFilters, add, remove } = budgetsStorage;
+  const { getByFilters, add, findById, remove } = budgetsStorage;
 
   const [search] = useDebounce(filters.search, 500);
 
@@ -71,6 +72,12 @@ export function BudgetContextProvider({
   async function createBudget(budget: BudgetStorage) {
     await add(budget);
     await refreshBudgets();
+  }
+
+  async function findBudgetById(budgetId: string) {
+    const response = await findById(budgetId);
+
+    return response;
   }
 
   async function removeBudget(budgetId: string) {
@@ -144,6 +151,7 @@ export function BudgetContextProvider({
         draftFilters,
         draftStatusCount,
         createBudget,
+        findBudgetById,
         removeBudget,
         handleFilters,
         handleStatusFilter,

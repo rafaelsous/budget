@@ -33,18 +33,20 @@ export function PriceCard({ data }: Readonly<Props>) {
           </Text>
         </View>
 
-        <View style={styles.discount}>
-          <View style={styles.discountGroup}>
-            <Text style={styles.label}>Desconto</Text>
-            <View style={styles.discountBadge}>
-              <Text style={styles.percent}>{data.percent}% off</Text>
+        {data.discount > 0 && (
+          <View style={styles.discount}>
+            <View style={styles.discountGroup}>
+              <Text style={styles.label}>Desconto</Text>
+              <View style={styles.discountBadge}>
+                <Text style={styles.percent}>{data.percent}% off</Text>
+              </View>
             </View>
-          </View>
 
-          <Text style={styles.discountValue}>
-            - {numberToCurrency(data.discount)}
-          </Text>
-        </View>
+            <Text style={styles.discountValue}>
+              - {numberToCurrency(data.discount)}
+            </Text>
+          </View>
+        )}
 
         <View style={styles.separator} />
 

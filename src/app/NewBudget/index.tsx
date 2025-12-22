@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Alert, Text, View } from "react-native";
+import { Text, View } from "react-native";
 import { useNavigation } from "@react-navigation/native";
 
 import { styles } from "./styles";
@@ -7,6 +7,8 @@ import { styles } from "./styles";
 import { BudgetStatus } from "@/utils/BudgetStatus";
 import { numberToCurrency } from "@/utils/numberToCurrency";
 
+import { useModalContext } from "@/context/modal.context";
+import { useBudgetContext } from "@/context/budget.context";
 import { useBottomSheetContext } from "@/context/bottomsheet.context";
 
 import { BudgetStorage } from "@/storage/budgetsStorage";
@@ -21,13 +23,12 @@ import { SectionInfo } from "@/components/SectionInfo";
 import { ServiceCard } from "@/components/ServiceCard";
 import { StatusBadge } from "@/components/StatusBadge";
 import { ScreenWithFooter } from "@/components/ScreenWithFooter";
-import { useBudgetContext } from "@/context/budget.context";
 
 export function NewBudget() {
   const [budget, setBudget] = useState<BudgetStorage>({
     id: Math.random().toString(36).substring(2),
-    title: "Title",
-    customer: "Customer",
+    title: "",
+    customer: "",
     status: BudgetStatus.DRAFT,
     services: [],
     discountPercent: 0,
@@ -41,6 +42,7 @@ export function NewBudget() {
 
   const { createBudget } = useBudgetContext();
   const { openBottomSheet } = useBottomSheetContext();
+  const { openModal } = useModalContext();
 
   function setBudgetData(key: keyof BudgetStorage, value: any) {
     setBudget((prevState) => ({
@@ -52,32 +54,47 @@ export function NewBudget() {
   async function handleAddBudget() {
     try {
       if (budget.title.trim().length === 0) {
-        return Alert.alert("Erro", "Informe o título do orçamento.");
+        return openModal({
+          type: "ERROR",
+          message: "Informe o título do orçamento.",
+        });
       }
 
       if (budget.customer.trim().length === 0) {
-        return Alert.alert("Erro", "Informe o cliente para o orçamento.");
+        return openModal({
+          type: "ERROR",
+          message: "Informe o cliente para o orçamento.",
+        });
       }
 
       if (budget.services.length === 0) {
-        return Alert.alert(
-          "Erro",
-          "Adicione pelo menos um serviço ao orçamento."
-        );
+        return openModal({
+          type: "ERROR",
+          message: "Adicione pelo menos um serviço ao orçamento.",
+        });
       }
 
       if (budget.discountPercent! < 0 || budget.discountPercent! > 100) {
-        return Alert.alert("Erro", "O desconto deve estar entre 0% e 100%.");
+        return openModal({
+          type: "ERROR",
+          message: "O desconto deve estar entre 0% e 100%.",
+        });
       }
 
       await createBudget(budget);
+
+      openModal({
+        type: "SUCCESS",
+        message: "Orçamento cadastrado com sucesso",
+      });
+
       goBack();
     } catch (error) {
       console.log(error);
-      Alert.alert(
-        "Novo Orçamento",
-        "Não foi possível cadastrar novo orçamento."
-      );
+      openModal({
+        type: "ERROR",
+        message: "Não foi possível cadastrar novo orçamento.",
+      });
     }
   }
 

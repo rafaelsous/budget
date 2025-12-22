@@ -1,12 +1,15 @@
 import { useState } from "react";
-import { View, Alert, TouchableOpacity, Text } from "react-native";
+import CurrencyInput from "react-native-currency-input";
+import { BottomSheetTextInput } from "@gorhom/bottom-sheet";
+import { View, TouchableOpacity, Text } from "react-native";
 
 import theme from "@/theme";
 import { styles } from "./styles";
 
 import { BudgetService } from "@/storage/budgetsStorage";
-
 import { useKeyboardVisible } from "@/hooks/useKeyboardVisible";
+
+import { useModalContext } from "@/context/modal.context";
 import { useBottomSheetContext } from "@/context/bottomsheet.context";
 
 import { Icon } from "../Icon";
@@ -14,8 +17,6 @@ import { Button } from "../Button";
 import { Footer } from "../Footer";
 import { QuantityButton } from "../QuantityButton";
 import { BottomSheetInput } from "../BottomSheetInput";
-import CurrencyInput from "react-native-currency-input";
-import { BottomSheetTextInput } from "@gorhom/bottom-sheet";
 
 type Props = {
   services: BudgetService[];
@@ -29,8 +30,10 @@ export function NewService({ services, onChangeServices }: Readonly<Props>) {
   const [quantity, setQuantity] = useState(1);
   const [price, setPrice] = useState(0);
 
-  const { closeBottomSheet } = useBottomSheetContext();
   const { isKeyboardVisible } = useKeyboardVisible();
+
+  const { openModal } = useModalContext();
+  const { closeBottomSheet } = useBottomSheetContext();
 
   function handleIncrementQuantity() {
     setQuantity(quantity + 1);
@@ -42,7 +45,10 @@ export function NewService({ services, onChangeServices }: Readonly<Props>) {
 
   function handleAddService() {
     if (title.trim().length === 0) {
-      return Alert.alert("Erro", "O título do serviço é obrigatório.");
+      return openModal({
+        type: "ERROR",
+        message: "O título do serviço é obrigatório.",
+      });
     }
 
     const serviceAlreadyExists = services.find(
@@ -50,11 +56,17 @@ export function NewService({ services, onChangeServices }: Readonly<Props>) {
     );
 
     if (serviceAlreadyExists) {
-      return Alert.alert("Erro", "Já existe um serviço com esse título.");
+      return openModal({
+        type: "ERROR",
+        message: "Já existe um serviço com esse título.",
+      });
     }
 
     if (price <= 0) {
-      return Alert.alert("Erro", "O preço do serviço deve ser maior que zero.");
+      return openModal({
+        type: "ERROR",
+        message: "O preço do serviço deve ser maior que zero.",
+      });
     }
 
     const newService: BudgetService = {
