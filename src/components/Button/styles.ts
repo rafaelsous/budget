@@ -15,9 +15,9 @@ export const styles = (variant: ButtonVariant) => {
       textColor: theme.COLORS.PURPLE_BASE,
     },
     danger: {
-      backgroundColor: theme.COLORS.GRAY_100,
+      backgroundColor: theme.COLORS.RED_LIGHT,
       borderColor: theme.COLORS.GRAY_300,
-      textColor: theme.COLORS.RED_BASE,
+      textColor: theme.COLORS.RED_DARK,
     },
   };
 

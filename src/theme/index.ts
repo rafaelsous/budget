@@ -1,6 +1,7 @@
 export default {
   COLORS: {
     WHITE: "#FFFFFF",
+    BLACK: "#000000",
     PURPLE_LIGHT: "#DFDAF2",
     PURPLE_BASE: "#6A46EB",
     GRAY_100: "#FAFAFA",

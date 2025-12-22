@@ -1,4 +1,10 @@
-import { Text, TouchableOpacity, TouchableOpacityProps } from "react-native";
+import {
+  StyleProp,
+  Text,
+  TouchableOpacity,
+  TouchableOpacityProps,
+  ViewStyle,
+} from "react-native";
 
 import { styles as dynamicStyles } from "./styles";
 import { Icon, IconName } from "../Icon";
@@ -12,6 +18,7 @@ type Props = TouchableOpacityProps & {
     name: IconName;
   };
   isIconRight?: boolean;
+  containerStyle?: StyleProp<ViewStyle>;
 };
 
 export function Button({
@@ -19,12 +26,17 @@ export function Button({
   variant = "primary",
   icon,
   isIconRight = false,
+  containerStyle,
   ...rest
 }: Props) {
   const styles = dynamicStyles(variant);
 
   return (
-    <TouchableOpacity style={styles.container} activeOpacity={0.7} {...rest}>
+    <TouchableOpacity
+      style={[styles.container, containerStyle]}
+      activeOpacity={0.7}
+      {...rest}
+    >
       {icon && !isIconRight && (
         <Icon name={icon.name} size={20} color={styles.icon.color} />
       )}
