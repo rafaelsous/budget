@@ -3,23 +3,18 @@ import { Alert, Text, TouchableOpacity, View } from "react-native";
 import theme from "@/theme";
 import { styles } from "./styles";
 
-import { useFilters } from "@/hooks/useFilters";
 import { useBudgetContext } from "@/context/budget.context";
 import { useBottomSheetContext } from "@/context/bottomsheet.context";
-
-import { BudgetSort, SortByDescription } from "@/utils/BudgetSort";
 
 import { Icon } from "../Icon";
 import { Button } from "../Button";
 import { Footer } from "../Footer";
-import { RadioButton } from "../RadioButton";
+import { SortFilter } from "../SortFilter";
 import { StatusFilter } from "../StatusFilter";
 
 export function BudgetFilter() {
   const { closeBottomSheet } = useBottomSheetContext();
   const { handleApplyFilters, handleResetFilters } = useBudgetContext();
-
-  const { draftFilters, handleDraftSort } = useFilters();
 
   function handleFilterBudgets() {
     try {
@@ -63,21 +58,7 @@ export function BudgetFilter() {
       <View style={styles.content}>
         <StatusFilter />
 
-        <View style={styles.filterSection}>
-          <Text style={styles.filterLabel}>Ordenação</Text>
-
-          <View style={styles.statusGroup}>
-            {Object.values(BudgetSort).map((item) => (
-              <View key={item}>
-                <RadioButton
-                  label={SortByDescription[item]}
-                  selected={draftFilters.sortBy === item}
-                  onPress={() => handleDraftSort(item)}
-                />
-              </View>
-            ))}
-          </View>
-        </View>
+        <SortFilter />
       </View>
 
       <Footer>

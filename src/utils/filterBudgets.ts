@@ -1,8 +1,8 @@
-import { BudgetStorage } from "@/storage/budgetsStorage";
+import { BudgetResponse } from "@/storage/budgetsStorage";
 
 import { BudgetFilters } from "./BudgetFilters";
 
-export function filterBudgets(data: BudgetStorage[], filters: BudgetFilters) {
+export function filterBudgets(data: BudgetResponse[], filters: BudgetFilters) {
   let result = [...data];
 
   // Texto (título ou cliente)
@@ -17,22 +17,23 @@ export function filterBudgets(data: BudgetStorage[], filters: BudgetFilters) {
   }
 
   // Status (multi seleção)
-  if (filters.statuses!.length) {
-    result = result.filter((item) => filters.statuses!.includes(item.status));
+  if (filters.statuses.length) {
+    result = result.filter((item) => filters.statuses.includes(item.status));
   }
 
   // Ordenação
   if (filters.sortBy) {
     result.sort((a, b) => {
-      if (filters.sortBy === "DATE_DESC")
-        return b.createdAt.getTime() - a.createdAt.getTime();
+      const dateA = new Date(a.createdAt).getTime();
+      const dateB = new Date(b.createdAt).getTime();
 
-      if (filters.sortBy === "DATE_ASC")
-        return a.createdAt.getTime() - b.createdAt.getTime();
+      if (filters.sortBy === "date_desc") return dateB - dateA;
 
-      if (filters.sortBy === "VALUE_DESC") return b.value - a.value;
+      if (filters.sortBy === "date_asc") return dateA - dateB;
 
-      if (filters.sortBy === "VALUE_ASC") return a.value - b.value;
+      if (filters.sortBy === "value_desc") return b.subtotal - a.subtotal;
+
+      if (filters.sortBy === "value_asc") return a.subtotal - b.subtotal;
 
       return 0;
     });

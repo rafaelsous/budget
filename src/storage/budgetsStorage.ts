@@ -26,17 +26,43 @@ export type BudgetStorage = {
   services: BudgetService[];
 };
 
-async function get(): Promise<BudgetStorage[]> {
+export type BudgetResponse = {
+  id: string;
+  title: string;
+  customer: string;
+  status: BudgetStatus;
+  discountPercent?: number;
+  subtotal: number;
+  createdAt: Date;
+  updatedAt: Date;
+
+  services: BudgetService[];
+};
+
+async function get(): Promise<BudgetResponse[]> {
   try {
     const storedBudgets = await AsyncStorage.getItem(BUDGET_STORAGE_KEY);
 
-    return storedBudgets ? JSON.parse(storedBudgets) : [];
+    const storedBudgetsJson: BudgetResponse[] = storedBudgets
+      ? JSON.parse(storedBudgets)
+      : [];
+
+    return storedBudgetsJson
+      ? storedBudgetsJson.map((budget) => ({
+          ...budget,
+          subtotal: budget.services.reduce((acc, { price, quantity }) => {
+            acc = acc + price * quantity;
+
+            return acc;
+          }, 0),
+        }))
+      : storedBudgetsJson;
   } catch (error) {
     throw new Error("GET_BUDGETS: " + error);
   }
 }
 
-async function getByFilters(filters: BudgetFilters): Promise<BudgetStorage[]> {
+async function getByFilters(filters: BudgetFilters): Promise<BudgetResponse[]> {
   const storedBudgets = await get();
 
   const result = filterBudgets(storedBudgets, filters);
@@ -59,7 +85,7 @@ async function add(newBudget: BudgetStorage): Promise<void> {
   await save(updatedBudgets);
 }
 
-async function findById(id: string): Promise<BudgetStorage> {
+async function findById(id: string): Promise<BudgetResponse> {
   const storedBudgets = await get();
 
   const budget = storedBudgets.find((budget) => budget.id === id);

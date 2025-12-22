@@ -56,7 +56,7 @@ export function Home() {
           <FlatList
             data={budgets}
             keyExtractor={(item) => item.id}
-            renderItem={({ item }) => <BudgetCard data={item} />}
+            renderItem={({ item: budget }) => <BudgetCard data={budget} />}
             showsVerticalScrollIndicator={false}
             contentContainerStyle={{
               paddingBottom: 280,

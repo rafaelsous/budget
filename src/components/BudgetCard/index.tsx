@@ -3,22 +3,18 @@ import { Text, TouchableOpacity, View } from "react-native";
 
 import { styles } from "./styles";
 
-import { BudgetStorage } from "@/storage/budgetsStorage";
+import { BudgetResponse } from "@/storage/budgetsStorage";
 
 import { numberToCurrency } from "@/utils/numberToCurrency";
 
 import { StatusBadge } from "../StatusBadge";
 
 type Props = {
-  data: BudgetStorage;
+  data: BudgetResponse;
 };
 
 export function BudgetCard({ data }: Readonly<Props>) {
   const { navigate } = useNavigation();
-
-  const value = data.services.reduce((acc, service) => {
-    return acc + service.price * service.quantity;
-  }, 0);
 
   return (
     <TouchableOpacity
@@ -45,7 +41,7 @@ export function BudgetCard({ data }: Readonly<Props>) {
         <Text style={styles.currencySimbol}>
           R${" "}
           <Text style={styles.currencyValue}>
-            {numberToCurrency(value, true)}
+            {numberToCurrency(data.subtotal, true)}
           </Text>
         </Text>
       </View>

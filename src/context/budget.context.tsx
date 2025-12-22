@@ -7,10 +7,11 @@ import {
   useState,
 } from "react";
 
+import { BudgetSort } from "@/utils/BudgetSort";
 import { BudgetStatus } from "@/utils/BudgetStatus";
 import { BudgetFilters } from "@/utils/BudgetFilters";
 
-import { budgetsStorage, BudgetStorage } from "@/storage/budgetsStorage";
+import { BudgetResponse, budgetsStorage } from "@/storage/budgetsStorage";
 
 export const FILTER_DEFAULT_VALUES = {
   statuses: [],
@@ -21,11 +22,12 @@ export const FILTER_DEFAULT_VALUES = {
 type DraftFilters = Omit<BudgetFilters, "search">;
 
 type BudgetContextType = {
-  budgets: BudgetStorage[];
+  budgets: BudgetResponse[];
   filters: BudgetFilters;
   draftFilters: DraftFilters;
   handleFilters: (params: HandleFilterParams) => void;
   handleStatusFilter: (status: BudgetStatus) => void;
+  handleSortFilter: (sort: BudgetSort) => void;
   handleApplyFilters: () => void;
   handleResetFilters: () => void;
 };
@@ -40,7 +42,7 @@ const BudgetContext = createContext({} as BudgetContextType);
 export function BudgetContextProvider({
   children,
 }: Readonly<React.PropsWithChildren>) {
-  const [budgets, setBudgets] = useState<BudgetStorage[]>([]);
+  const [budgets, setBudgets] = useState<BudgetResponse[]>([]);
   const [filters, setFilters] = useState<BudgetFilters>(FILTER_DEFAULT_VALUES);
   const [draftFilters, setDraftFilters] = useState<DraftFilters>(filters);
 
@@ -73,6 +75,13 @@ export function BudgetContextProvider({
     }));
   }
 
+  function handleSortFilter(sort: BudgetSort) {
+    setDraftFilters((prev) => ({
+      ...prev,
+      sortBy: prev.sortBy === sort ? undefined : sort,
+    }));
+  }
+
   function handleApplyFilters() {
     setFilters((prev) => ({
       ...prev,
@@ -98,6 +107,7 @@ export function BudgetContextProvider({
         draftFilters,
         handleFilters,
         handleStatusFilter,
+        handleSortFilter,
         handleApplyFilters,
         handleResetFilters,
       }}
