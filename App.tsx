@@ -3,30 +3,47 @@ import {
   Lato_700Bold,
   useFonts,
 } from "@expo-google-fonts/lato";
+import { useEffect } from "react";
+import * as SplashScreen from "expo-splash-screen";
 import { SafeAreaProvider } from "react-native-safe-area-context";
 import { GestureHandlerRootView } from "react-native-gesture-handler";
 import { BottomSheetContextProvider } from "@/context/bottomsheet.context";
 
 import { Routes } from "@/routes";
 
-import { Loading } from "@/components/Loading";
 import { StatusBar } from "react-native";
 import { BudgetContextProvider } from "@/context/budget.context";
 import { ModalContextProvider } from "@/context/modal.context";
 
+// Segura a splash nativa ate as fontes carregarem, para nao piscar
+// uma tela de loading entre a splash e a primeira tela.
+SplashScreen.preventAutoHideAsync().catch(() => {});
+
 export default function App() {
-  const [fontsLoaded] = useFonts({
+  const [fontsLoaded, fontError] = useFonts({
     Lato_400Regular,
     Lato_700Bold,
   });
 
-  return fontsLoaded ? (
+  useEffect(() => {
+    if (fontsLoaded || fontError) {
+      SplashScreen.hideAsync().catch(() => {});
+    }
+  }, [fontsLoaded, fontError]);
+
+  if (!fontsLoaded && !fontError) {
+    return null;
+  }
+
+  return (
     <SafeAreaProvider>
       <GestureHandlerRootView style={{ flex: 1 }}>
         <ModalContextProvider>
           <BudgetContextProvider>
             <BottomSheetContextProvider>
-              <StatusBar barStyle="dark-content" />
+              <StatusBar
+                barStyle="dark-content"
+              />
 
               <Routes />
             </BottomSheetContextProvider>
@@ -34,7 +51,5 @@ export default function App() {
         </ModalContextProvider>
       </GestureHandlerRootView>
     </SafeAreaProvider>
-  ) : (
-    <Loading />
   );
 }

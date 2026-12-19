@@ -1,10 +1,6 @@
 import { Share, View } from "react-native";
 import { useCallback, useRef, useState } from "react";
-import {
-  useFocusEffect,
-  useNavigation,
-  useRoute,
-} from "@react-navigation/native";
+import { useFocusEffect, useNavigation, useRoute } from "@react-navigation/native";
 
 import { styles } from "./styles";
 
@@ -101,14 +97,14 @@ export function BudgetDetails() {
 
       try {
         await createBudget({
+        id: Math.random().toString(36).substring(2),
+        title: budget.title,
+        client: budget.client,
+        status: budget.status,
+        items: budget.items.map((item) => ({
+          ...item,
           id: Math.random().toString(36).substring(2),
-          title: budget.title,
-          client: budget.client,
-          status: budget.status,
-          items: budget.items.map((item) => ({
-            ...item,
-            id: Math.random().toString(36).substring(2),
-          })),
+        })),
           discountPct: budget.discountPct,
           createdAt: new Date(),
           updatedAt: new Date(),
@@ -173,8 +169,7 @@ export function BudgetDetails() {
       console.log(error);
       openModal({
         type: "ERROR",
-        message:
-          `Não foi possível compartilhar o orçamento. ${error instanceof Error ? error.message : ""}`.trim(),
+        message: `Não foi possível compartilhar o orçamento. ${error instanceof Error ? error.message : ""}`.trim(),
       });
     }
   }

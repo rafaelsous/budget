@@ -26,11 +26,7 @@ export function Checkbox({
     >
       <View style={[styles.checkbox, checked && styles.checked]}>
         {checked && (
-          <Icon
-            name="check"
-            size={theme.ICON_SIZE.SM}
-            color={theme.COLORS.WHITE}
-          />
+          <Icon name="check" size={theme.ICON_SIZE.SM} color={theme.COLORS.WHITE} />
         )}
       </View>
 

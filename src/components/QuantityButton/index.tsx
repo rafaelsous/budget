@@ -25,11 +25,7 @@ export function QuantityButton({
         accessibilityRole="button"
         accessibilityLabel="Diminuir quantidade"
       >
-        <Icon
-          name="minus"
-          size={theme.ICON_SIZE.MD}
-          color={theme.COLORS.PURPLE_BASE}
-        />
+        <Icon name="minus" size={theme.ICON_SIZE.MD} color={theme.COLORS.PURPLE_BASE} />
       </Pressable>
 
       <Text style={styles.value}>{value}</Text>
@@ -41,11 +37,7 @@ export function QuantityButton({
         accessibilityRole="button"
         accessibilityLabel="Aumentar quantidade"
       >
-        <Icon
-          name="plus"
-          size={theme.ICON_SIZE.MD}
-          color={theme.COLORS.PURPLE_BASE}
-        />
+        <Icon name="plus" size={theme.ICON_SIZE.MD} color={theme.COLORS.PURPLE_BASE} />
       </Pressable>
     </View>
   );

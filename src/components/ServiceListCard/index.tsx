@@ -16,13 +16,12 @@ type Props = {
 
 export function ServiceListCard({ data }: Readonly<Props>) {
   const subtotal = useMemo(
-    () =>
-      data.items.reduce((acc, service) => acc + service.price * service.qty, 0),
-    [data.items],
+    () => data.items.reduce((acc, service) => acc + service.price * service.qty, 0),
+    [data.items]
   );
   const discountValue = useMemo(
-    () => (subtotal * (data.discountPct ?? 0)) / 100,
-    [data.discountPct, subtotal],
+    () => subtotal * (data.discountPct ?? 0) / 100,
+    [data.discountPct, subtotal]
   );
 
   return (

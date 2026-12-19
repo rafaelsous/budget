@@ -22,11 +22,7 @@ export function PriceCard({ data }: Readonly<Props>) {
   return (
     <View style={styles.container}>
       <View style={styles.icon}>
-        <Icon
-          name="credit-card"
-          size={theme.ICON_SIZE.MD}
-          color={theme.COLORS.PURPLE_BASE}
-        />
+        <Icon name="credit-card" size={theme.ICON_SIZE.MD} color={theme.COLORS.PURPLE_BASE} />
       </View>
 
       <View style={styles.content}>

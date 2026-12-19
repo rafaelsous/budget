@@ -51,15 +51,17 @@ npm run android
 npm run ios
 ```
 
+A splash screen e o ícone do app usam o mesmo símbolo (documento de orçamento branco sobre o roxo da marca): a splash é configurada pelo plugin `expo-splash-screen` no `app.json`, com a imagem em `assets/splash-icon.png`, e fica visível até as fontes carregarem; o ícone fica em `assets/icon.png`, com a versão adaptativa do Android em `assets/adaptive-icon.png` e o favicon web em `assets/favicon.png`. Como são mudanças nativas, só aparecem em build novo do app (dev client, preview ou produção) — não entram por recarregamento do Metro nem aparecem no Expo Go.
+
 ## Scripts
 
-| Comando              | Descrição                                                             |
-| -------------------- | --------------------------------------------------------------------- |
-| `npm start`          | Inicia o Expo em modo dev client                                      |
-| `npm run android`    | Compila e instala o app no Android                                    |
-| `npm run ios`        | Compila e instala o app no iOS                                        |
-| `npm run web`        | Inicia o app no navegador                                             |
-| `npm run typecheck`  | Verifica os tipos com o TypeScript (`tsc --noEmit`)                   |
+| Comando              | Descrição                                                        |
+| -------------------- | ---------------------------------------------------------------- |
+| `npm start`          | Inicia o Expo em modo dev client                                 |
+| `npm run android`    | Compila e instala o app no Android                               |
+| `npm run ios`        | Compila e instala o app no iOS                                   |
+| `npm run web`        | Inicia o app no navegador                                        |
+| `npm run typecheck`  | Verifica os tipos com o TypeScript (`tsc --noEmit`)              |
 | `npm run lint:sonar` | Analisa o código com as regras do SonarLint (`eslint-plugin-sonarjs`) |
 
 ## Estrutura do projeto
@@ -80,6 +82,10 @@ src/
 
 Os orçamentos e os filtros aplicados são persistidos nas chaves `@budget:budgets` e `@budget:filters` do AsyncStorage. Subtotal, desconto e total são calculados na leitura e não ficam gravados junto do orçamento.
 
+### Build local no Windows
+
+O plugin local `plugins/with-cmake-version.js` força o CMake 3.31.6 no build Android. Isso é necessário porque o Android Gradle Plugin usa o CMake 3.22.1 por padrão, e essa versão falha no Windows com caminhos maiores que 260 caracteres ao compilar o código nativo (erro do Ninja em objetos do codegen). Para o build local funcionar, o CMake 3.31.6 precisa estar instalado no Android SDK (pelo Android Studio ou pela CLI: `android sdk install cmake/3.31.6`) e o projeto deve ficar num caminho curto e sem espaços, como `C:\dev\budget`.
+
 ## Qualidade e CI
 
 O workflow de CI do GitHub Actions (`.github/workflows/ci.yml`) roda a cada push e pull request, executando:
@@ -91,4 +97,4 @@ O workflow de CI do GitHub Actions (`.github/workflows/ci.yml`) roda a cada push
 
 ## Licença
 
-Projeto privado, sem licença definida.
+Este projeto está sob a licença MIT. Veja o arquivo [LICENSE](LICENSE) para mais detalhes.

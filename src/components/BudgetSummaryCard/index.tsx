@@ -18,11 +18,7 @@ export function BudgetSummaryCard({ data }: Readonly<Props>) {
     <View style={styles.container}>
       <View style={styles.header}>
         <View style={styles.icon}>
-          <Icon
-            name="shop"
-            size={theme.ICON_SIZE.MD}
-            color={theme.COLORS.PURPLE_BASE}
-          />
+          <Icon name="shop" size={theme.ICON_SIZE.MD} color={theme.COLORS.PURPLE_BASE} />
         </View>
 
         <Text style={styles.title}>{data.title}</Text>

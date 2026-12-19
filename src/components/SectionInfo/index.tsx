@@ -16,11 +16,7 @@ export function SectionInfo({ icon, title, content, footer }: Readonly<Props>) {
   return (
     <View style={styles.container}>
       <View style={styles.header}>
-        <Icon
-          name={icon}
-          size={theme.ICON_SIZE.MD}
-          color={theme.COLORS.PURPLE_BASE}
-        />
+        <Icon name={icon} size={theme.ICON_SIZE.MD} color={theme.COLORS.PURPLE_BASE} />
         <Text style={styles.title}>{title}</Text>
       </View>
 
