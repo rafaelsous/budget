@@ -15,7 +15,7 @@ export function Footer({ children, containerStyle }: Readonly<Props>) {
     <View
       style={[
         styles.container,
-        { paddingBottom: isKeyboardVisible ? 16 : 10 },
+        { paddingBottom: isKeyboardVisible ? 16 : 20 },
         containerStyle,
       ]}
     >

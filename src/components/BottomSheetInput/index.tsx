@@ -1,12 +1,10 @@
 import { useState } from "react";
-import { View } from "react-native";
-import { BottomSheetTextInput } from "@gorhom/bottom-sheet";
+import { TextInput, TextInputProps, View } from "react-native";
 
 import { styles } from "./styles";
-import { BottomSheetTextInputProps } from "@gorhom/bottom-sheet/lib/typescript/components/bottomSheetTextInput";
 import theme from "@/theme";
 
-type Props = BottomSheetTextInputProps & {
+type Props = TextInputProps & {
   isTextArea?: boolean;
 };
 
@@ -22,16 +20,17 @@ export function BottomSheetInput({
         styles.inputContainer,
         isFocused && styles.focused,
         isTextArea && styles.textarea,
+        isTextArea && styles.textareaContainer,
       ]}
     >
-      <BottomSheetTextInput
+      <TextInput
         style={[styles.input, isTextArea && styles.textarea]}
         onFocus={() => setIsFocused(true)}
         onBlur={() => setIsFocused(false)}
         multiline={isTextArea}
         numberOfLines={isTextArea ? 4 : 1}
         textAlignVertical={isTextArea ? "top" : "center"}
-        placeholderTextColor={theme.COLORS.GRAY_500}
+        placeholderTextColor={theme.COLORS.GRAY_400}
         {...rest}
       />
     </View>

@@ -5,14 +5,11 @@
     "scheme": "budget",
     "version": "1.0.0",
     "android": {
-      "package": "com.rafaelsousa.budget",
-      "edgeToEdgeEnabled": true
+      "package": "com.rafaelsousa.budget"
     },
     "ios": {
       "bundleIdentifier": "com.rafaelsousa.budget"
     },
-    "plugins": [
-      "expo-font"
-    ]
+    "plugins": ["expo-font", "expo-status-bar"]
   }
 }

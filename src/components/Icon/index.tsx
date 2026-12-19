@@ -11,7 +11,7 @@ type Props = {
 
 function Icon({
   name,
-  size = 24,
+  size = theme.ICON_SIZE.LG,
   color = theme.COLORS.GRAY_700,
 }: Readonly<Props>) {
   const Svg = icons[name];

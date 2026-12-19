@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Text, View } from "react-native";
-import { useNavigation } from "@react-navigation/native";
+import { useNavigation, useRoute } from "@react-navigation/native";
 
 import { styles } from "./styles";
 
@@ -11,9 +11,10 @@ import { useModalContext } from "@/context/modal.context";
 import { useBudgetContext } from "@/context/budget.context";
 import { useBottomSheetContext } from "@/context/bottomsheet.context";
 
-import { BudgetStorage } from "@/storage/budgetsStorage";
+import { QuoteDoc } from "@/storage/budgetsStorage";
 
 import { Input } from "@/components/Input";
+import { Loading } from "@/components/Loading";
 import { Button } from "@/components/Button";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
@@ -25,26 +26,32 @@ import { StatusBadge } from "@/components/StatusBadge";
 import { ScreenWithFooter } from "@/components/ScreenWithFooter";
 
 export function NewBudget() {
-  const [budget, setBudget] = useState<BudgetStorage>({
+  const [budget, setBudget] = useState<QuoteDoc>({
     id: Math.random().toString(36).substring(2),
     title: "",
-    customer: "",
+    client: "",
     status: BudgetStatus.DRAFT,
-    services: [],
-    discountPercent: 0,
+    items: [],
+    discountPct: 0,
     createdAt: new Date(),
     updatedAt: new Date(),
   });
   const [discountValue, setDiscountValue] = useState(0);
+  const [isSaving, setIsSaving] = useState(false);
+  const [isLoadingBudget, setIsLoadingBudget] = useState(false);
   const [subtotal, setSubtotal] = useState(0);
+  const totalItems = budget.items.reduce((total, item) => total + item.qty, 0);
 
   const { goBack } = useNavigation();
 
-  const { createBudget } = useBudgetContext();
+  const { createBudget, updateBudget, findBudgetById } = useBudgetContext();
   const { openBottomSheet } = useBottomSheetContext();
   const { openModal } = useModalContext();
+  const { params } = useRoute();
+  const editingId = (params as { id?: string } | undefined)?.id;
+  const isEditing = Boolean(editingId);
 
-  function setBudgetData(key: keyof BudgetStorage, value: any) {
+  function setBudgetData<K extends keyof QuoteDoc>(key: K, value: QuoteDoc[K]) {
     setBudget((prevState) => ({
       ...prevState,
       [key]: value,
@@ -52,6 +59,8 @@ export function NewBudget() {
   }
 
   async function handleAddBudget() {
+    if (isSaving || isLoadingBudget) return;
+
     try {
       if (budget.title.trim().length === 0) {
         return openModal({
@@ -60,69 +69,123 @@ export function NewBudget() {
         });
       }
 
-      if (budget.customer.trim().length === 0) {
+      if (budget.client.trim().length === 0) {
         return openModal({
           type: "ERROR",
           message: "Informe o cliente para o orçamento.",
         });
       }
 
-      if (budget.services.length === 0) {
+      if (budget.items.length === 0) {
         return openModal({
           type: "ERROR",
           message: "Adicione pelo menos um serviço ao orçamento.",
         });
       }
 
-      if (budget.discountPercent! < 0 || budget.discountPercent! > 100) {
+      if ((budget.discountPct ?? 0) < 0 || (budget.discountPct ?? 0) > 100) {
         return openModal({
           type: "ERROR",
           message: "O desconto deve estar entre 0% e 100%.",
         });
       }
 
-      await createBudget(budget);
+      setIsSaving(true);
 
-      openModal({
-        type: "SUCCESS",
-        message: "Orçamento cadastrado com sucesso",
-      });
+      const data = {
+        ...budget,
+        title: budget.title.trim(),
+        client: budget.client.trim(),
+      };
+
+      if (isEditing) {
+        await updateBudget({ ...data, updatedAt: new Date() });
+      } else {
+        await createBudget(data);
+      }
 
       goBack();
+      openModal({
+        type: "SUCCESS",
+        message: isEditing
+          ? "Orçamento atualizado com sucesso"
+          : "Orçamento cadastrado com sucesso",
+      });
     } catch (error) {
       console.log(error);
       openModal({
         type: "ERROR",
-        message: "Não foi possível cadastrar novo orçamento.",
+        message: isEditing
+          ? "Não foi possível atualizar o orçamento."
+          : "Não foi possível cadastrar novo orçamento.",
       });
+    } finally {
+      setIsSaving(false);
     }
   }
 
   useEffect(() => {
-    const subtotalCalculated = budget.services.reduce((acc, service) => {
-      return acc + service.price * service.quantity;
+    if (!editingId) return;
+
+    setIsLoadingBudget(true);
+
+    findBudgetById(editingId)
+      .then(
+        ({
+          subtotal: _subtotal,
+          discount: _discount,
+          total: _total,
+          ...data
+        }) => setBudget(data),
+      )
+      .catch((error) => {
+        console.log(error);
+        openModal({
+          type: "ERROR",
+          message: "Não foi possível carregar o orçamento para edição.",
+        });
+        // Sem carregar, salvar criaria/atualizaria o orcamento errado.
+        goBack();
+      })
+      .finally(() => setIsLoadingBudget(false));
+  }, [editingId, findBudgetById, goBack, openModal]);
+
+  useEffect(() => {
+    const subtotalCalculated = budget.items.reduce((acc, service) => {
+      return acc + service.price * service.qty;
     }, 0);
 
     setSubtotal(subtotalCalculated);
-  }, [budget.services]);
+  }, [budget.items]);
 
   useEffect(() => {
-    const discountCalculated = (subtotal * budget.discountPercent!) / 100;
+    const discountCalculated = (subtotal * (budget.discountPct ?? 0)) / 100;
     setDiscountValue(discountCalculated);
-  }, [budget.discountPercent, subtotal]);
+  }, [budget.discountPct, subtotal]);
+
+  if (isLoadingBudget) {
+    return <Loading />;
+  }
 
   return (
     <View style={styles.container}>
-      <Header title="Orçamento" />
+      <Header title={isEditing ? "Editar orçamento" : "Orçamento"} />
 
       <ScreenWithFooter
         footer={
           <Footer>
-            <Button title="Cancelar" variant="secondary" onPress={goBack} />
+            <Button
+              title="Cancelar"
+              variant="secondary"
+              containerStyle={{ flex: 1 }}
+              onPress={goBack}
+            />
 
             <Button
               title="Salvar"
               icon={{ name: "check" }}
+              containerStyle={{ flex: 1 }}
+              disabled={isSaving}
               onPress={handleAddBudget}
             />
           </Footer>
@@ -136,12 +199,14 @@ export function NewBudget() {
               <>
                 <Input
                   placeholder="Título"
+                  value={budget.title}
                   onChangeText={(value) => setBudgetData("title", value)}
                 />
 
                 <Input
                   placeholder="Cliente"
-                  onChangeText={(value) => setBudgetData("customer", value)}
+                  value={budget.client}
+                  onChangeText={(value) => setBudgetData("client", value)}
                 />
               </>
             }
@@ -171,9 +236,23 @@ export function NewBudget() {
             title="Serviços inclusos"
             content={
               <>
-                {budget.services.length > 0 ? (
-                  budget.services.map((service) => (
-                    <ServiceCard key={service.id} data={service} />
+                {budget.items.length > 0 ? (
+                  budget.items.map((service) => (
+                    <ServiceCard
+                      key={service.id}
+                      data={service}
+                      onEdit={() =>
+                        openBottomSheet(
+                          <NewService
+                            services={budget.items}
+                            editingService={service}
+                            onChangeServices={(services) =>
+                              setBudgetData("items", services)
+                            }
+                          />,
+                        )
+                      }
+                    />
                   ))
                 ) : (
                   <View style={styles.emptyList}>
@@ -190,11 +269,11 @@ export function NewBudget() {
                   onPress={() =>
                     openBottomSheet(
                       <NewService
-                        services={budget.services}
+                        services={budget.items}
                         onChangeServices={(services) =>
-                          setBudgetData("services", services)
+                          setBudgetData("items", services)
                         }
-                      />
+                      />,
                     )
                   }
                 />
@@ -212,7 +291,7 @@ export function NewBudget() {
 
                   <View style={styles.subtotalGroup}>
                     <Text style={styles.totalItens}>
-                      {budget.services.length} itens
+                      {totalItems} {totalItems === 1 ? "item" : "itens"}
                     </Text>
                     <Text style={styles.subtotalCurrency}>
                       R${" "}
@@ -230,18 +309,27 @@ export function NewBudget() {
                     <Input
                       suffix="%"
                       containerStyle={{
-                        width: 80,
-                        height: 40,
-                        gap: 0,
+                        width: 92,
+                        height: 48,
+                        paddingHorizontal: 16,
+                        gap: 4,
                       }}
-                      maxLength={2}
+                      maxLength={3}
+                      keyboardType="numeric"
+                      placeholder="0"
+                      value={
+                        budget.discountPct ? String(budget.discountPct) : ""
+                      }
                       onChangeText={(value) =>
-                        setBudgetData("discountPercent", Number(value))
+                        setBudgetData(
+                          "discountPct",
+                          Number(value.replace(/\D/g, "")) || 0,
+                        )
                       }
                     />
                   </View>
 
-                  {budget.discountPercent! > 0 && (
+                  {(budget.discountPct ?? 0) > 0 && (
                     <Text style={styles.discountCurrency}>
                       - R${" "}
                       <Text style={styles.discountValue}>
@@ -257,7 +345,7 @@ export function NewBudget() {
                 <Text style={styles.footerLabel}>Valor total</Text>
 
                 <View style={styles.totalGroup}>
-                  {budget.discountPercent! > 0 && (
+                  {(budget.discountPct ?? 0) > 0 && (
                     <Text style={styles.discountTotal}>
                       R$ {numberToCurrency(subtotal, true)}
                     </Text>

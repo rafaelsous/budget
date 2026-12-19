@@ -1,18 +1,25 @@
-import { BudgetResponse } from "@/storage/budgetsStorage";
+import type { BudgetResponse } from "@/storage/budgetsStorage";
 
-import { BudgetFilters } from "./BudgetFilters";
+import type { BudgetFilters } from "./BudgetFilters";
+
+function normalize(value: string) {
+  return value
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .trim();
+}
 
 export function filterBudgets(data: BudgetResponse[], filters: BudgetFilters) {
   let result = [...data];
 
-  // Texto (título ou cliente)
-  if (filters.search!.trim()) {
-    const q = filters.search!.toLowerCase();
-
+  // Texto (título ou cliente), sem diferenciar acentos
+  const query = normalize(filters.search ?? "");
+  if (query) {
     result = result.filter(
       (item) =>
-        item.title.toLowerCase().includes(q) ||
-        item.customer.toLowerCase().includes(q)
+        normalize(item.title).includes(query) ||
+        normalize(item.client).includes(query),
     );
   }
 
@@ -31,9 +38,9 @@ export function filterBudgets(data: BudgetResponse[], filters: BudgetFilters) {
 
       if (filters.sortBy === "date_asc") return dateA - dateB;
 
-      if (filters.sortBy === "value_desc") return b.subtotal - a.subtotal;
+      if (filters.sortBy === "value_desc") return b.total - a.total;
 
-      if (filters.sortBy === "value_asc") return a.subtotal - b.subtotal;
+      if (filters.sortBy === "value_asc") return a.total - b.total;
 
       return 0;
     });

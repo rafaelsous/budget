@@ -7,7 +7,7 @@ export function Loading() {
   return (
     <ActivityIndicator
       style={styles.container}
-      size="small"
+      size="large"
       color={theme.COLORS.PURPLE_BASE}
     />
   );

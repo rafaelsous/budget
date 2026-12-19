@@ -11,7 +11,12 @@ import { BudgetCard } from "@/components/BudgetCard";
 import { InputFilter } from "@/components/InputFilter";
 
 export function Home() {
-  const { budgets, draftStatusCount } = useBudgetContext();
+  const { budgets, draftStatusCount, filters, isLoadingBudgets } =
+    useBudgetContext();
+  const hasActiveFilter =
+    Boolean(filters.search?.trim()) ||
+    Boolean(filters.sortBy) ||
+    filters.statuses.length > 0;
 
   const { navigate } = useNavigation();
 
@@ -23,7 +28,8 @@ export function Home() {
 
           {draftStatusCount > 0 && (
             <Text style={styles.subtitle}>
-              Você tem {draftStatusCount} item em rascunho
+              Você tem {draftStatusCount}{" "}
+              {draftStatusCount === 1 ? "item" : "itens"} em rascunho
             </Text>
           )}
         </View>
@@ -38,24 +44,27 @@ export function Home() {
       <View style={styles.content}>
         <InputFilter />
 
-        {false ? (
+        {isLoadingBudgets ? (
           <View style={{ marginTop: 32 }}>
             <Loading />
           </View>
         ) : (
           <FlatList
+            style={{ flex: 1 }}
             data={budgets}
             keyExtractor={(item) => item.id}
             renderItem={({ item: budget }) => <BudgetCard data={budget} />}
             showsVerticalScrollIndicator={false}
             contentContainerStyle={{
-              paddingBottom: 280,
-              gap: 8,
+              paddingBottom: 24,
+              gap: 12,
             }}
             ListEmptyComponent={() => (
               <View style={styles.emptyList}>
                 <Text style={styles.emptyListText}>
-                  Você ainda não possui nenhum orçamento cadastrado.
+                  {hasActiveFilter
+                    ? "Nenhum orçamento encontrado para a busca ou filtros aplicados."
+                    : "Você ainda não possui nenhum orçamento cadastrado."}
                 </Text>
               </View>
             )}

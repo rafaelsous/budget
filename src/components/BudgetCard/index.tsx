@@ -20,6 +20,8 @@ export function BudgetCard({ data }: Readonly<Props>) {
     <TouchableOpacity
       style={styles.container}
       activeOpacity={0.7}
+      accessibilityRole="button"
+      accessibilityLabel={`Abrir orçamento ${data.title}`}
       onPress={() => navigate("details", { id: data.id })}
     >
       <View style={styles.textGroup}>
@@ -28,20 +30,17 @@ export function BudgetCard({ data }: Readonly<Props>) {
         </Text>
 
         <Text style={styles.customer} numberOfLines={1}>
-          {data.customer}
+          {data.client}
         </Text>
       </View>
 
       <View style={styles.currencyGroup}>
-        <StatusBadge
-          status={data.status}
-          containerStyle={{ position: "relative", top: -8, right: -8 }}
-        />
+        <StatusBadge status={data.status} />
 
         <Text style={styles.currencySimbol}>
           R${" "}
           <Text style={styles.currencyValue}>
-            {numberToCurrency(data.subtotal, true)}
+            {numberToCurrency(data.total, true)}
           </Text>
         </Text>
       </View>

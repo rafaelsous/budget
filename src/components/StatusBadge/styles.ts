@@ -7,9 +7,9 @@ import { BudgetStatus } from "@/utils/BudgetStatus";
 export const styles = (status: BudgetStatus) => {
   const colors = {
     draft: {
-      dot: theme.COLORS.GRAY_400,
-      label: theme.COLORS.GRAY_500,
-      background: theme.COLORS.GRAY_300,
+      dot: theme.COLORS.GRAY_500,
+      label: theme.COLORS.GRAY_600,
+      background: theme.COLORS.GRAY_200,
     },
     sent: {
       dot: theme.COLORS.BLUE_BASE,
@@ -32,23 +32,25 @@ export const styles = (status: BudgetStatus) => {
 
   return StyleSheet.create({
     container: {
-      paddingVertical: 4,
-      paddingHorizontal: 8,
+      minHeight: 32,
+      paddingVertical: theme.SPACING.XS,
+      paddingHorizontal: theme.SPACING.MD,
       flexDirection: "row",
       alignItems: "center",
-      gap: 6,
+      gap: theme.SPACING.SM,
       backgroundColor: selected.background,
-      borderRadius: 6,
+      borderRadius: theme.RADIUS.PILL,
     },
     dot: {
       width: 8,
       height: 8,
       backgroundColor: selected.dot,
-      borderRadius: 999,
+      borderRadius: theme.RADIUS.PILL,
     },
     label: {
       fontFamily: theme.FONT_FAMILY.BOLD,
       fontSize: theme.FONT_SIZE.XS,
+      lineHeight: 18,
       color: selected.label,
     },
   });

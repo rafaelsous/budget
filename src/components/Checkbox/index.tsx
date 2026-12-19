@@ -18,9 +18,20 @@ export function Checkbox({
   ...rest
 }: Readonly<Props>) {
   return (
-    <Pressable style={styles.container} hitSlop={16} {...rest}>
+    <Pressable
+      style={styles.container}
+      accessibilityRole="checkbox"
+      accessibilityState={{ checked }}
+      {...rest}
+    >
       <View style={[styles.checkbox, checked && styles.checked]}>
-        {checked && <Icon name="check" size={16} color={theme.COLORS.WHITE} />}
+        {checked && (
+          <Icon
+            name="check"
+            size={theme.ICON_SIZE.SM}
+            color={theme.COLORS.WHITE}
+          />
+        )}
       </View>
 
       {children}

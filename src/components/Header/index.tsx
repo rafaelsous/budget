@@ -1,9 +1,9 @@
 import { useNavigation } from "@react-navigation/native";
-import { Text, TouchableOpacity, View } from "react-native";
+import { Text, View } from "react-native";
 
 import { styles } from "./styles";
 
-import { Icon } from "../Icon";
+import { IconButton } from "../IconButton";
 
 type Props = {
   title: string;
@@ -11,19 +11,19 @@ type Props = {
 };
 
 export function Header({ title, contentRight }: Readonly<Props>) {
-  const { navigate } = useNavigation();
+  const { navigate, goBack, canGoBack } = useNavigation();
 
   return (
     <View style={styles.container}>
-      <TouchableOpacity
-        activeOpacity={0.7}
-        hitSlop={16}
-        onPress={() => navigate("home")}
-      >
-        <Icon name="chevron-left" />
-      </TouchableOpacity>
+      <IconButton
+        icon="chevron-left"
+        accessibilityLabel="Voltar"
+        onPress={() => (canGoBack() ? goBack() : navigate("home"))}
+      />
 
-      <Text style={styles.title}>{title}</Text>
+      <Text style={styles.title} numberOfLines={1}>
+        {title}
+      </Text>
 
       {contentRight}
     </View>

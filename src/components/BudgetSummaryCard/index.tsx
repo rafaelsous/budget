@@ -3,14 +3,14 @@ import { Text, View } from "react-native";
 import theme from "@/theme";
 import { styles } from "./styles";
 
-import { BudgetStorage } from "@/storage/budgetsStorage";
+import { QuoteDoc } from "@/storage/budgetsStorage";
 
 import { formatDateTime } from "@/utils/formatDateTime";
 
 import { Icon } from "../Icon";
 
 type Props = {
-  data: BudgetStorage;
+  data: QuoteDoc;
 };
 
 export function BudgetSummaryCard({ data }: Readonly<Props>) {
@@ -18,7 +18,11 @@ export function BudgetSummaryCard({ data }: Readonly<Props>) {
     <View style={styles.container}>
       <View style={styles.header}>
         <View style={styles.icon}>
-          <Icon name="shop" size={20} color={theme.COLORS.PURPLE_BASE} />
+          <Icon
+            name="shop"
+            size={theme.ICON_SIZE.MD}
+            color={theme.COLORS.PURPLE_BASE}
+          />
         </View>
 
         <Text style={styles.title}>{data.title}</Text>
@@ -26,7 +30,7 @@ export function BudgetSummaryCard({ data }: Readonly<Props>) {
       <View style={styles.content}>
         <View style={styles.infoGroup}>
           <Text style={styles.label}>Cliente</Text>
-          <Text style={styles.value}>{data.customer}</Text>
+          <Text style={styles.value}>{data.client}</Text>
         </View>
 
         <View style={styles.dateInfoGroup}>

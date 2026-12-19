@@ -4,22 +4,32 @@ import theme from "@/theme";
 
 export const styles = StyleSheet.create({
   container: {
-    height: 56,
-    paddingVertical: 12,
-    paddingHorizontal: 16,
+    height: theme.CONTROL_HEIGHT,
+    paddingHorizontal: theme.SPACING.SM,
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "space-between",
-    gap: 8,
+    gap: theme.SPACING.XS,
     backgroundColor: theme.COLORS.GRAY_100,
     borderWidth: 1,
-    borderColor: theme.COLORS.GRAY_300,
-    borderRadius: 999,
+    borderColor: theme.COLORS.BORDER_STRONG,
+    borderRadius: theme.RADIUS.PILL,
+  },
+  // Botões de diminuir/aumentar redondos; com o hitSlop, a área de
+  // toque passa dos 48 mínimos sem estourar a altura do controle.
+  stepButton: {
+    width: 44,
+    height: 44,
+    alignItems: "center",
+    justifyContent: "center",
+    backgroundColor: theme.COLORS.WHITE,
+    borderRadius: theme.RADIUS.PILL,
   },
   value: {
-    width: 40,
-    fontFamily: theme.FONT_FAMILY.REGULAR,
+    minWidth: 36,
+    fontFamily: theme.FONT_FAMILY.BOLD,
     fontSize: theme.FONT_SIZE.MD,
+    lineHeight: 24,
     color: theme.COLORS.GRAY_700,
     textAlign: "center",
   },

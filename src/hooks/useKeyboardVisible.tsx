@@ -9,14 +9,14 @@ export function useKeyboardVisible() {
       "keyboardDidShow",
       () => {
         setIsKeyboardVisible(true);
-      }
+      },
     );
 
     const keyboardDidHideListner = Keyboard.addListener(
       "keyboardDidHide",
       () => {
         setIsKeyboardVisible(false);
-      }
+      },
     );
 
     return () => {

@@ -4,14 +4,15 @@ import theme from "@/theme";
 
 export const styles = StyleSheet.create({
   container: {
-    gap: 16,
+    gap: theme.SPACING.SM,
   },
   label: {
-    fontFamily: theme.FONT_FAMILY.REGULAR,
-    fontSize: theme.FONT_SIZE.XS,
-    color: theme.COLORS.GRAY_500,
+    fontFamily: theme.FONT_FAMILY.BOLD,
+    fontSize: theme.FONT_SIZE.SM,
+    lineHeight: 21,
+    color: theme.COLORS.GRAY_700,
   },
   group: {
-    gap: 12,
+    gap: theme.SPACING.XS,
   },
 });

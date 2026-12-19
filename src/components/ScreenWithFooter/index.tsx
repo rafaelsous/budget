@@ -18,7 +18,7 @@ export function ScreenWithFooter({ children, footer }: Readonly<Props>) {
       keyboardVerticalOffset={keyboardOffset}
     >
       <ScrollView
-        contentContainerStyle={{ flexGrow: 1, paddingBottom: 60 }}
+        contentContainerStyle={{ flexGrow: 1, paddingBottom: 24 }}
         keyboardShouldPersistTaps="handled"
         showsVerticalScrollIndicator={false}
       >

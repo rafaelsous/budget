@@ -1,4 +1,10 @@
-import { createContext, PropsWithChildren, useContext, useState } from "react";
+import {
+  createContext,
+  PropsWithChildren,
+  useCallback,
+  useContext,
+  useState,
+} from "react";
 
 import { DialogModal } from "@/components/DialogModal";
 
@@ -26,33 +32,40 @@ export function ModalContextProvider({
   children,
 }: Readonly<PropsWithChildren>) {
   const [showModal, setShowModal] = useState(false);
-  const [modalProps, setModalProps] = useState({
-    type: "SUCCESS" as ModalType,
+  const [modalProps, setModalProps] = useState<{
+    type?: ModalType;
+    title?: string;
+    message: string;
+    buttonTitle?: string;
+    onCancel: () => void;
+    onConfirm: () => void;
+  }>({
+    type: "SUCCESS",
     title: "Sucesso",
     message: "",
-    buttonTitle: "",
     onCancel: () => setShowModal(false),
     onConfirm: () => {},
   });
 
-  function openModal(params: ModalProps) {
+  const hideModal = useCallback(() => {
     setShowModal(false);
+  }, []);
 
-    setModalProps({
-      type: params.type!,
-      title: params.title!,
-      message: params.message,
-      buttonTitle: params.buttonTitle!,
-      onCancel: params.onCancel ?? hideModal,
-      onConfirm: params.onConfirm ?? hideModal,
-    });
+  const openModal = useCallback(
+    (params: ModalProps) => {
+      setModalProps({
+        type: params.type,
+        title: params.title,
+        message: params.message,
+        buttonTitle: params.buttonTitle,
+        onCancel: params.onCancel ?? hideModal,
+        onConfirm: params.onConfirm ?? hideModal,
+      });
 
-    setShowModal(true);
-  }
-
-  function hideModal() {
-    setShowModal(false);
-  }
+      setShowModal(true);
+    },
+    [hideModal],
+  );
 
   return (
     <ModalContext.Provider

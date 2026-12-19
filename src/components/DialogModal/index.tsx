@@ -1,15 +1,8 @@
-import {
-  Modal,
-  Text,
-  TouchableOpacity,
-  TouchableWithoutFeedback,
-  View,
-} from "react-native";
+import { Modal, Text, TouchableWithoutFeedback, View } from "react-native";
 
-import theme from "@/theme";
 import { styles } from "./styles";
 
-import { Icon } from "../Icon";
+import { IconButton } from "../IconButton";
 import { Button } from "../Button";
 
 type ModalType = "ERROR" | "SUCCESS" | "CONFIRM";
@@ -48,17 +41,11 @@ export function DialogModal({
                 <View style={styles.header}>
                   <Text style={styles.title}>{title}</Text>
 
-                  <TouchableOpacity
-                    activeOpacity={0.7}
-                    hitSlop={16}
+                  <IconButton
+                    icon="multiply"
+                    accessibilityLabel="Fechar"
                     onPress={onCancel}
-                  >
-                    <Icon
-                      name="multiply"
-                      size={20}
-                      color={theme.COLORS.GRAY_500}
-                    />
-                  </TouchableOpacity>
+                  />
                 </View>
 
                 <View style={styles.body}>

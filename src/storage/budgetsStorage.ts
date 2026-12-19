@@ -1,114 +1,124 @@
 import AsyncStorage from "@react-native-async-storage/async-storage";
-
 import { BudgetStatus } from "@/utils/BudgetStatus";
-
-import { BUDGET_STORAGE_KEY } from "./storageConfig";
 import { BudgetFilters } from "@/utils/BudgetFilters";
 import { filterBudgets } from "@/utils/filterBudgets";
+import { BUDGET_STORAGE_KEY, FILTER_STORAGE_KEY } from "./storageConfig";
 
-export type BudgetService = {
+export type Item = {
   id: string;
-  title: string;
-  description?: string;
+  description: string;
+  qty: number;
   price: number;
-  quantity: number;
 };
-
-export type BudgetStorage = {
+export type QuoteDoc = {
   id: string;
+  client: string;
   title: string;
-  customer: string;
+  items: Item[];
+  discountPct?: number;
   status: BudgetStatus;
-  discountPercent?: number;
   createdAt: Date;
   updatedAt: Date;
-
-  services: BudgetService[];
 };
-
-export type BudgetResponse = {
-  id: string;
-  title: string;
-  customer: string;
-  status: BudgetStatus;
-  discountPercent?: number;
+export type BudgetResponse = QuoteDoc & {
   subtotal: number;
-  createdAt: Date;
-  updatedAt: Date;
-
-  services: BudgetService[];
+  discount: number;
+  total: number;
 };
 
 async function get(): Promise<BudgetResponse[]> {
-  try {
-    const storedBudgets = await AsyncStorage.getItem(BUDGET_STORAGE_KEY);
-
-    const storedBudgetsJson: BudgetResponse[] = storedBudgets
-      ? JSON.parse(storedBudgets)
-      : [];
-
-    return storedBudgetsJson
-      ? storedBudgetsJson.map((budget) => ({
-          ...budget,
-          subtotal: budget.services.reduce((acc, { price, quantity }) => {
-            acc = acc + price * quantity;
-
-            return acc;
-          }, 0),
-        }))
-      : storedBudgetsJson;
-  } catch (error) {
-    throw new Error("GET_BUDGETS: " + error);
-  }
+  const stored = await AsyncStorage.getItem(BUDGET_STORAGE_KEY);
+  const docs: QuoteDoc[] = stored ? JSON.parse(stored) : [];
+  return docs.map((raw) => {
+    const legacy = raw as QuoteDoc & {
+      customer?: string;
+      services?: Array<Item & { title?: string; quantity?: number }>;
+      discountPercent?: number;
+    };
+    const budget: QuoteDoc = {
+      ...raw,
+      client: raw.client ?? legacy.customer ?? "",
+      items:
+        raw.items ??
+        (legacy.services ?? []).map((item) => ({
+          id: item.id,
+          description: item.description ?? item.title ?? "",
+          qty: item.qty ?? item.quantity ?? 1,
+          price: item.price,
+        })),
+      discountPct: raw.discountPct ?? legacy.discountPercent ?? 0,
+    };
+    const subtotal = budget.items.reduce(
+      (sum, item) => sum + item.price * item.qty,
+      0,
+    );
+    const discount = (subtotal * (budget.discountPct ?? 0)) / 100;
+    return { ...budget, subtotal, discount, total: subtotal - discount };
+  });
 }
-
-async function getByFilters(filters: BudgetFilters): Promise<BudgetResponse[]> {
-  const storedBudgets = await get();
-
-  const result = filterBudgets(storedBudgets, filters);
-
-  return result;
+async function getByFilters(filters: BudgetFilters) {
+  return filterBudgets(await get(), filters);
 }
-
-async function save(budgets: BudgetStorage[]): Promise<void> {
-  try {
-    await AsyncStorage.setItem(BUDGET_STORAGE_KEY, JSON.stringify(budgets));
-  } catch (error) {
-    throw new Error("SAVE_BUDGETS: " + error);
-  }
+async function save(budgets: QuoteDoc[]) {
+  // Persiste so o documento, sem subtotal/discount/total calculados.
+  const docs = budgets.map(
+    ({
+      id,
+      client,
+      title,
+      items,
+      discountPct,
+      status,
+      createdAt,
+      updatedAt,
+    }) => ({
+      id,
+      client,
+      title,
+      items,
+      discountPct,
+      status,
+      createdAt,
+      updatedAt,
+    }),
+  );
+  await AsyncStorage.setItem(BUDGET_STORAGE_KEY, JSON.stringify(docs));
 }
-
-async function add(newBudget: BudgetStorage): Promise<void> {
-  const storedBudgets = await get();
-  const updatedBudgets = [...storedBudgets, newBudget];
-
-  await save(updatedBudgets);
+async function add(newBudget: QuoteDoc) {
+  await save([...(await get()), newBudget]);
 }
-
-async function findById(id: string): Promise<BudgetResponse> {
-  const storedBudgets = await get();
-
-  const budget = storedBudgets.find((budget) => budget.id === id);
-
+async function findById(id: string) {
+  const budget = (await get()).find((item) => item.id === id);
   if (!budget) {
     throw new Error("Orçamento não existe.");
   }
-
   return budget;
 }
-
-async function remove(removedBudgetId: string): Promise<void> {
-  const storedBudgets = await get();
-
-  const updatedBudgets = storedBudgets.filter(
-    (budget) => budget.id !== removedBudgetId
-  );
-  await save(updatedBudgets);
+async function remove(id: string) {
+  await save((await get()).filter((item) => item.id !== id));
 }
-
+async function update(updated: QuoteDoc) {
+  const budgets = await get();
+  if (!budgets.some((item) => item.id === updated.id))
+    throw new Error("Orçamento não existe.");
+  await save(budgets.map((item) => (item.id === updated.id ? updated : item)));
+}
+async function getFilters(): Promise<BudgetFilters> {
+  const stored = await AsyncStorage.getItem(FILTER_STORAGE_KEY);
+  return stored
+    ? JSON.parse(stored)
+    : { statuses: [], search: "", sortBy: undefined };
+}
+async function saveFilters(filters: BudgetFilters) {
+  await AsyncStorage.setItem(FILTER_STORAGE_KEY, JSON.stringify(filters));
+}
 export const budgetsStorage = {
   add,
+  update,
   remove,
   findById,
+  getAll: get,
   getByFilters,
+  getFilters,
+  saveFilters,
 };

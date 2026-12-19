@@ -26,11 +26,7 @@ export default function App() {
         <ModalContextProvider>
           <BudgetContextProvider>
             <BottomSheetContextProvider>
-              <StatusBar
-                barStyle="dark-content"
-                backgroundColor="transparent"
-                translucent
-              />
+              <StatusBar barStyle="dark-content" />
 
               <Routes />
             </BottomSheetContextProvider>

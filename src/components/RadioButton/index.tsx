@@ -16,7 +16,12 @@ export function RadioButton({
   onPress,
 }: Readonly<Props>) {
   return (
-    <Pressable style={styles.container} onPress={onPress} hitSlop={16}>
+    <Pressable
+      style={styles.container}
+      onPress={onPress}
+      accessibilityRole="radio"
+      accessibilityState={{ selected }}
+    >
       <View style={[styles.radio, selected && styles.radioSelected]} />
 
       {children}

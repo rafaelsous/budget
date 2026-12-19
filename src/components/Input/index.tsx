@@ -51,12 +51,13 @@ export function Input({
         isFocused && styles.focused,
         containerStyle,
         isTextArea && styles.textarea,
+        isTextArea && styles.textareaContainer,
       ]}
     >
       {iconLeft && (
         <Icon
           name={iconLeft.name}
-          size={20}
+          size={theme.ICON_SIZE.MD}
           color={isFocused ? theme.COLORS.PURPLE_BASE : theme.COLORS.GRAY_600}
         />
       )}
@@ -73,7 +74,7 @@ export function Input({
 
       <TextInput
         style={[styles.input, isTextArea && styles.textarea]}
-        placeholderTextColor={theme.COLORS.GRAY_500}
+        placeholderTextColor={theme.COLORS.GRAY_400}
         onFocus={onFocus}
         onBlur={onBlur}
         keyboardType={

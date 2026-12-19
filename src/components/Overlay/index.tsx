@@ -1,14 +1,7 @@
-import {
-  Modal,
-  View,
-  Text,
-  TouchableOpacity,
-  TouchableWithoutFeedback,
-} from "react-native";
+import { Modal, View, Text, TouchableWithoutFeedback } from "react-native";
 
 import { styles } from "./styles";
-import { Icon } from "../Icon";
-import theme from "@/theme";
+import { IconButton } from "../IconButton";
 
 type Props = {
   visible: boolean;
@@ -47,13 +40,11 @@ export function Overlay({
           <View style={styles.header}>
             <Text style={styles.title}>{title}</Text>
 
-            <TouchableOpacity
-              activeOpacity={0.7}
-              hitSlop={16}
+            <IconButton
+              icon="multiply"
+              accessibilityLabel="Fechar"
               onPress={onCancel}
-            >
-              <Icon name="multiply" color={theme.COLORS.GRAY_600} />
-            </TouchableOpacity>
+            />
           </View>
 
           <View style={styles.content}>{content}</View>

@@ -1,12 +1,11 @@
-import { Alert, Text, TouchableOpacity, View } from "react-native";
+import { Alert, Text, View } from "react-native";
 
-import theme from "@/theme";
 import { styles } from "./styles";
 
 import { useBudgetContext } from "@/context/budget.context";
 import { useBottomSheetContext } from "@/context/bottomsheet.context";
 
-import { Icon } from "../Icon";
+import { IconButton } from "../IconButton";
 import { Button } from "../Button";
 import { Footer } from "../Footer";
 import { SortFilter } from "../SortFilter";
@@ -34,7 +33,7 @@ export function BudgetFilter() {
       console.log(error);
       Alert.alert(
         "Orçamentos",
-        "Não foi possível limpar os filtros dos orçamentos."
+        "Não foi possível limpar os filtros dos orçamentos.",
       );
     } finally {
       closeBottomSheet();
@@ -46,13 +45,11 @@ export function BudgetFilter() {
       <View style={styles.header}>
         <Text style={styles.title}>Filtrar e ordenar</Text>
 
-        <TouchableOpacity
-          activeOpacity={0.7}
-          hitSlop={16}
+        <IconButton
+          icon="multiply"
+          accessibilityLabel="Fechar filtros"
           onPress={closeBottomSheet}
-        >
-          <Icon name="multiply" color={theme.COLORS.GRAY_600} />
-        </TouchableOpacity>
+        />
       </View>
 
       <View style={styles.content}>

@@ -3,47 +3,47 @@ import { StyleSheet } from "react-native";
 
 export const styles = StyleSheet.create({
   root: {
-    ...StyleSheet.absoluteFillObject, // 🟢 cobre status bar + gesture area
-    // justifyContent: "center",
-    // alignItems: "center",
+    ...StyleSheet.absoluteFill,
   },
-
   overlay: {
-    ...StyleSheet.absoluteFillObject, // 🟢 garante cobertura total
-    backgroundColor: "rgba(0,0,0,0.2)",
+    ...StyleSheet.absoluteFill,
+    backgroundColor: "rgba(38, 38, 44, 0.35)",
   },
   header: {
-    paddingVertical: 20,
-    paddingHorizontal: 20,
+    paddingTop: theme.SPACING.XL,
+    paddingBottom: theme.SPACING.LG,
+    paddingHorizontal: theme.SPACING.XL,
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "space-between",
-    gap: 16,
+    gap: theme.SPACING.LG,
     borderBottomWidth: 1,
-    borderBottomColor: theme.COLORS.GRAY_300,
+    borderBottomColor: theme.COLORS.BORDER,
   },
-
   dialog: {
     position: "absolute",
     bottom: 0,
     width: "100%",
-    backgroundColor: "#FFFFFF",
-    borderRadius: 12,
+    backgroundColor: theme.COLORS.WHITE,
+    borderTopLeftRadius: theme.RADIUS.XL,
+    borderTopRightRadius: theme.RADIUS.XL,
     zIndex: 10,
   },
   title: {
+    flex: 1,
+    minWidth: 0,
     fontFamily: theme.FONT_FAMILY.BOLD,
-    fontSize: theme.FONT_SIZE.SM,
+    fontSize: theme.FONT_SIZE.MD,
+    lineHeight: 24,
     color: theme.COLORS.GRAY_700,
   },
   content: {
     flex: 1,
-    paddingVertical: 20,
-    paddingHorizontal: 20,
-    paddingBottom: 32,
-    gap: 20,
+    paddingVertical: theme.SPACING.XL,
+    paddingHorizontal: theme.SPACING.XL,
+    gap: theme.SPACING.XL,
   },
   footer: {
-    paddingBottom: 20,
+    paddingBottom: theme.SPACING.XL,
   },
 });

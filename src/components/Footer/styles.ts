@@ -5,13 +5,16 @@ import theme from "@/theme";
 export const styles = StyleSheet.create({
   container: {
     width: "100%",
-    paddingTop: 20,
-    paddingHorizontal: 20,
+    paddingTop: theme.SPACING.MD,
+    paddingBottom: theme.SPACING.XL,
+    paddingHorizontal: theme.SPACING.XL,
     flexDirection: "row",
+    flexWrap: "wrap",
     alignItems: "center",
     justifyContent: "center",
-    gap: 12,
+    gap: theme.SPACING.MD,
+    backgroundColor: theme.COLORS.WHITE,
     borderTopWidth: 1,
-    borderTopColor: theme.COLORS.GRAY_300,
+    borderTopColor: theme.COLORS.BORDER,
   },
 });

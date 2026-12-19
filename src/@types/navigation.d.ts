@@ -1,6 +1,10 @@
 export type RootStackParamList = {
   home: undefined;
-  new: undefined;
+  new:
+    | {
+        id?: string;
+      }
+    | undefined;
   details: {
     id: string;
   };

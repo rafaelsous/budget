@@ -16,7 +16,7 @@ export function AppRoutes() {
       screenOptions={{
         headerShown: false,
         contentStyle: {
-          backgroundColor: theme.COLORS.WHITE,
+          backgroundColor: theme.COLORS.GRAY_200,
         },
       }}
     >

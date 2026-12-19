@@ -4,28 +4,35 @@ import theme from "@/theme";
 
 export const styles = StyleSheet.create({
   inputContainer: {
-    paddingHorizontal: 16,
+    minHeight: theme.CONTROL_HEIGHT,
+    paddingHorizontal: theme.SPACING.XL,
     flexDirection: "row",
     alignItems: "center",
-    gap: 8,
+    gap: theme.SPACING.SM,
     backgroundColor: theme.COLORS.GRAY_100,
     borderWidth: 1,
-    borderColor: theme.COLORS.GRAY_300,
-    borderRadius: 999,
+    borderColor: theme.COLORS.BORDER_STRONG,
+    borderRadius: theme.RADIUS.PILL,
   },
   input: {
     flex: 1,
-    height: 56,
+    minWidth: 0,
+    height: theme.CONTROL_HEIGHT,
     fontFamily: theme.FONT_FAMILY.REGULAR,
     fontSize: theme.FONT_SIZE.MD,
     color: theme.COLORS.GRAY_700,
+    lineHeight: 24,
   },
   focused: {
     borderColor: theme.COLORS.PURPLE_BASE,
+    backgroundColor: theme.COLORS.WHITE,
   },
   textarea: {
-    height: 120,
-    paddingVertical: 12,
-    borderRadius: 20,
+    height: 128,
+    paddingVertical: theme.SPACING.LG,
+    borderRadius: theme.RADIUS.XL,
+  },
+  textareaContainer: {
+    alignItems: "flex-start",
   },
 });

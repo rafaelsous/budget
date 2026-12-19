@@ -18,14 +18,34 @@ export function QuantityButton({
 }: Readonly<Props>) {
   return (
     <View style={styles.container}>
-      <Pressable onPress={onDecrement} hitSlop={16}>
-        <Icon name="minus" size={20} color={theme.COLORS.PURPLE_BASE} />
+      <Pressable
+        style={styles.stepButton}
+        onPress={onDecrement}
+        hitSlop={6}
+        accessibilityRole="button"
+        accessibilityLabel="Diminuir quantidade"
+      >
+        <Icon
+          name="minus"
+          size={theme.ICON_SIZE.MD}
+          color={theme.COLORS.PURPLE_BASE}
+        />
       </Pressable>
 
       <Text style={styles.value}>{value}</Text>
 
-      <Pressable onPress={onIncrement} hitSlop={16}>
-        <Icon name="plus" size={20} color={theme.COLORS.PURPLE_BASE} />
+      <Pressable
+        style={styles.stepButton}
+        onPress={onIncrement}
+        hitSlop={6}
+        accessibilityRole="button"
+        accessibilityLabel="Aumentar quantidade"
+      >
+        <Icon
+          name="plus"
+          size={theme.ICON_SIZE.MD}
+          color={theme.COLORS.PURPLE_BASE}
+        />
       </Pressable>
     </View>
   );

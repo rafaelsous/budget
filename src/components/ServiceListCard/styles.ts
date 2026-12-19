@@ -1,8 +1,11 @@
 import { StyleSheet } from "react-native";
 
+import theme from "@/theme";
+
 export const styles = StyleSheet.create({
   container: {
-    paddingHorizontal: 20,
-    gap: 20,
+    paddingTop: theme.SPACING.XL,
+    paddingHorizontal: theme.SPACING.XL,
+    gap: theme.SPACING.LG,
   },
 });

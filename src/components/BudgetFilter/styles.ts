@@ -4,39 +4,30 @@ import theme from "@/theme";
 
 export const styles = StyleSheet.create({
   container: {
-    flex: 1,
+    width: "100%",
   },
   header: {
-    paddingBottom: 20,
-    paddingHorizontal: 20,
+    paddingTop: theme.SPACING.XL,
+    paddingBottom: theme.SPACING.LG,
+    paddingHorizontal: theme.SPACING.XL,
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "space-between",
-    gap: 16,
+    gap: theme.SPACING.LG,
     borderBottomWidth: 1,
-    borderBottomColor: theme.COLORS.GRAY_300,
+    borderBottomColor: theme.COLORS.BORDER,
   },
   title: {
+    flex: 1,
+    minWidth: 0,
     fontFamily: theme.FONT_FAMILY.BOLD,
-    fontSize: theme.FONT_SIZE.SM,
+    fontSize: theme.FONT_SIZE.MD,
+    lineHeight: 24,
     color: theme.COLORS.GRAY_700,
   },
   content: {
-    flex: 1,
-    paddingVertical: 20,
-    paddingHorizontal: 20,
-    paddingBottom: 32,
-    gap: 20,
-  },
-  filterSection: {
-    gap: 16,
-  },
-  filterLabel: {
-    fontFamily: theme.FONT_FAMILY.REGULAR,
-    fontSize: theme.FONT_SIZE.XS,
-    color: theme.COLORS.GRAY_500,
-  },
-  statusGroup: {
-    gap: 12,
+    paddingVertical: theme.SPACING.XL,
+    paddingHorizontal: theme.SPACING.XL,
+    gap: theme.SPACING.XXL,
   },
 });

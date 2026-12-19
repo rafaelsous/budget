@@ -10,7 +10,7 @@ import { Button } from "../Button";
 import { BudgetFilter } from "../BudgetFilter";
 
 export function InputFilter() {
-  const { filters, handleFilters } = useBudgetContext();
+  const { filters, handleFilters, handleSyncDraftFilters } = useBudgetContext();
   const { openBottomSheet } = useBottomSheetContext();
 
   return (
@@ -31,12 +31,14 @@ export function InputFilter() {
       <Button
         icon={{ name: "filter" }}
         isIconRight
+        accessibilityLabel="Filtrar e ordenar orçamentos"
         variant={
-          filters.search || filters.sortBy || filters.statuses.length
-            ? "primary"
-            : "secondary"
+          filters.sortBy || filters.statuses.length ? "primary" : "secondary"
         }
-        onPress={() => openBottomSheet(<BudgetFilter />)}
+        onPress={() => {
+          handleSyncDraftFilters();
+          openBottomSheet(<BudgetFilter />);
+        }}
       />
     </View>
   );

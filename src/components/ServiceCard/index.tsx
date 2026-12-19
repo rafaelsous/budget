@@ -1,45 +1,60 @@
-import { Text, TouchableOpacity, View } from "react-native";
+import { Text, View } from "react-native";
 
-import theme from "@/theme";
 import { styles } from "./styles";
 
-import { BudgetService } from "@/storage/budgetsStorage";
+import { Item } from "@/storage/budgetsStorage";
 
 import { numberToCurrency } from "@/utils/numberToCurrency";
 
-import { Icon } from "../Icon";
+import { IconButton } from "../IconButton";
 
 type Props = {
-  data: BudgetService;
+  data: Item;
   isRead?: boolean;
+  onEdit?: () => void;
 };
 
-export function ServiceCard({ data, isRead = false }: Readonly<Props>) {
+export function ServiceCard({ data, isRead = false, onEdit }: Readonly<Props>) {
+  const separatorIndex = data.description.indexOf(" — ");
+  const title =
+    separatorIndex >= 0
+      ? data.description.slice(0, separatorIndex)
+      : data.description;
+  const description =
+    separatorIndex >= 0
+      ? data.description.slice(separatorIndex + 3)
+      : undefined;
+
   return (
     <View style={styles.container}>
-      <View style={[styles.group, isRead && { maxWidth: 210 }]}>
+      <View style={styles.group}>
         <Text style={styles.title} numberOfLines={1}>
-          {data.title}
+          {title}
         </Text>
-        <Text style={styles.description} numberOfLines={isRead ? 2 : 1}>
-          {data.description}
-        </Text>
+        {!!description && (
+          <Text style={styles.description} numberOfLines={isRead ? 2 : 1}>
+            {description}
+          </Text>
+        )}
       </View>
 
-      <View style={styles.group}>
+      <View style={styles.amountGroupContainer}>
         <Text style={styles.amountGroup}>
           R${" "}
           <Text style={styles.amount}>
             {numberToCurrency(data.price, true)}
           </Text>
         </Text>
-        <Text style={styles.quantity}>Qt: {data.quantity}</Text>
+        <Text style={styles.quantity}>Qt: {data.qty}</Text>
       </View>
 
-      {!isRead && (
-        <TouchableOpacity activeOpacity={0.7} hitSlop={16}>
-          <Icon name="edit-pen" size={20} color={theme.COLORS.PURPLE_BASE} />
-        </TouchableOpacity>
+      {!isRead && onEdit && (
+        <IconButton
+          icon="edit-pen"
+          variant="tinted"
+          accessibilityLabel={`Editar serviço ${title}`}
+          onPress={onEdit}
+        />
       )}
     </View>
   );
