@@ -5,6 +5,10 @@ node_modules/
 
 # Expo
 .expo/
+
+# Pastas nativas geradas pelo prebuild (nao versionar)
+android/
+ios/
 dist/
 web-build/
 expo-env.d.ts

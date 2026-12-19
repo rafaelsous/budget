@@ -30,18 +30,33 @@ export function BudgetContextProvider({ children }: Readonly<React.PropsWithChil
 
   const refresh = useCallback(async (current = filters) => {
     const request = ++refreshRequest.current;
-    const all = await budgetsStorage.getAll();
-    // Ignora resposta antiga se outra atualizacao comecou depois.
-    if (request !== refreshRequest.current) return;
-    setBudgets(filterBudgets(all, { ...current, search }));
-    // O contador de rascunhos e sobre todos os orcamentos, nao so os
-    // que passam no filtro/busca atual.
-    setDraftStatusCount(all.filter((budget) => budget.status === BudgetStatus.DRAFT).length);
-    setIsLoadingBudgets(false);
+    try {
+      const all = await budgetsStorage.getAll();
+      // Ignora resposta antiga se outra atualizacao comecou depois.
+      if (request !== refreshRequest.current) return;
+      setBudgets(filterBudgets(all, { ...current, search }));
+      // O contador de rascunhos e sobre todos os orcamentos, nao so os
+      // que passam no filtro/busca atual.
+      setDraftStatusCount(all.filter((budget) => budget.status === BudgetStatus.DRAFT).length);
+    } catch (error) {
+      console.log(error);
+    } finally {
+      if (request === refreshRequest.current) setIsLoadingBudgets(false);
+    }
   }, [filters, search]);
 
-  useEffect(() => { budgetsStorage.getFilters().then((saved) => { setFilters(saved); setDraftFilters(saved); setHydrated(true); }); }, []);
-  useEffect(() => { if (hydrated) { refresh(); budgetsStorage.saveFilters(filters); } }, [refresh, filters, hydrated]);
+  useEffect(() => {
+    budgetsStorage.getFilters()
+      .then((saved) => { setFilters(saved); setDraftFilters(saved); })
+      .catch((error) => console.log(error))
+      .finally(() => setHydrated(true));
+  }, []);
+  useEffect(() => {
+    if (hydrated) {
+      void refresh();
+      budgetsStorage.saveFilters(filters).catch((error) => console.log(error));
+    }
+  }, [refresh, filters, hydrated]);
 
   async function createBudget(budget: QuoteDoc) { await budgetsStorage.add(budget); await refresh(); }
   async function updateBudget(budget: QuoteDoc) { await budgetsStorage.update(budget); await refresh(); }

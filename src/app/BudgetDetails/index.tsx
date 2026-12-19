@@ -59,7 +59,7 @@ export function BudgetDetails() {
   // buscar so na montagem deixava os dados velhos ao voltar do salvar.
   useFocusEffect(
     useCallback(() => {
-      getDetails();
+      void getDetails();
     }, [getDetails]),
   );
 
@@ -179,7 +179,7 @@ export function BudgetDetails() {
       type: "CONFIRM",
       title: "Excluir orçamento?",
       message: `Deseja realmente excluir o orçamento? \nEsta ação não pode ser desfeita.`,
-      onConfirm: handleRemove,
+      onConfirm: () => void handleRemove(),
     });
   }
 
@@ -210,7 +210,7 @@ export function BudgetDetails() {
               variant="secondary"
               accessibilityLabel="Duplicar orçamento"
               disabled={isActing}
-              onPress={handleDuplicateBudget}
+              onPress={() => void handleDuplicateBudget()}
             />
 
             <Button
@@ -224,7 +224,7 @@ export function BudgetDetails() {
               title="Compartilhar"
               icon={{ name: "direction-up-right" }}
               containerStyle={{ flex: 1, minWidth: 176 }}
-              onPress={handleShareBudget}
+              onPress={() => void handleShareBudget()}
             />
           </Footer>
         }

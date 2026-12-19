@@ -186,7 +186,7 @@ export function NewBudget() {
               icon={{ name: "check" }}
               containerStyle={{ flex: 1 }}
               disabled={isSaving}
-              onPress={handleAddBudget}
+              onPress={() => void handleAddBudget()}
             />
           </Footer>
         }
