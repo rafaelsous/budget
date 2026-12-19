@@ -90,7 +90,7 @@ O plugin local `plugins/with-cmake-version.js` força o CMake 3.31.6 no build An
 
 O workflow de CI do GitHub Actions (`.github/workflows/ci.yml`) roda a cada push e pull request, executando:
 
-1. Instalação limpa das dependências (`npm ci`)
+1. Instalação limpa das dependências (`npm ci --ignore-scripts`, sem executar scripts de instalação dos pacotes no CI)
 2. Verificação de tipos (`npm run typecheck`)
 3. Análise com as regras do SonarLint (`npm run lint:sonar`)
 4. Geração do bundle Android (`expo export`) para garantir que o app compila
