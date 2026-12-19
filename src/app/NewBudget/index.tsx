@@ -318,9 +318,7 @@ export function NewBudget() {
                       keyboardType="numeric"
                       placeholder="0"
                       value={
-                        budget.discountPct
-                          ? String(budget.discountPct)
-                          : ""
+                        budget.discountPct ? String(budget.discountPct) : ""
                       }
                       onChangeText={(value) =>
                         setBudgetData(

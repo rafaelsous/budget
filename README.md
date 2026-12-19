@@ -55,13 +55,13 @@ A splash screen e o ícone do app usam o mesmo símbolo (documento de orçamento
 
 ## Scripts
 
-| Comando              | Descrição                                                        |
-| -------------------- | ---------------------------------------------------------------- |
-| `npm start`          | Inicia o Expo em modo dev client                                 |
-| `npm run android`    | Compila e instala o app no Android                               |
-| `npm run ios`        | Compila e instala o app no iOS                                   |
-| `npm run web`        | Inicia o app no navegador                                        |
-| `npm run typecheck`  | Verifica os tipos com o TypeScript (`tsc --noEmit`)              |
+| Comando              | Descrição                                                             |
+| -------------------- | --------------------------------------------------------------------- |
+| `npm start`          | Inicia o Expo em modo dev client                                      |
+| `npm run android`    | Compila e instala o app no Android                                    |
+| `npm run ios`        | Compila e instala o app no iOS                                        |
+| `npm run web`        | Inicia o app no navegador                                             |
+| `npm run typecheck`  | Verifica os tipos com o TypeScript (`tsc --noEmit`)                   |
 | `npm run lint:sonar` | Analisa o código com as regras do SonarLint (`eslint-plugin-sonarjs`) |
 
 ## Estrutura do projeto

@@ -12,7 +12,7 @@ export function useKeyboardOffset(options?: Options) {
   const { openOffset = 40, closedOffset = 0 } = options ?? {};
 
   const [offset, setOffset] = useState<number>(
-    Platform.OS === "ios" ? openOffset : 0
+    Platform.OS === "ios" ? openOffset : 0,
   );
 
   useEffect(() => {

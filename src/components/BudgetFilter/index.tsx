@@ -33,7 +33,7 @@ export function BudgetFilter() {
       console.log(error);
       Alert.alert(
         "Orçamentos",
-        "Não foi possível limpar os filtros dos orçamentos."
+        "Não foi possível limpar os filtros dos orçamentos.",
       );
     } finally {
       closeBottomSheet();

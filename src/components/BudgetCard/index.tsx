@@ -35,7 +35,7 @@ export function BudgetCard({ data }: Readonly<Props>) {
       </View>
 
       <View style={styles.currencyGroup}>
-<StatusBadge status={data.status} />
+        <StatusBadge status={data.status} />
 
         <Text style={styles.currencySimbol}>
           R${" "}

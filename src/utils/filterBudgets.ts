@@ -19,7 +19,7 @@ export function filterBudgets(data: BudgetResponse[], filters: BudgetFilters) {
     result = result.filter(
       (item) =>
         normalize(item.title).includes(query) ||
-        normalize(item.client).includes(query)
+        normalize(item.client).includes(query),
     );
   }
 

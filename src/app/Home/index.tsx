@@ -28,7 +28,8 @@ export function Home() {
 
           {draftStatusCount > 0 && (
             <Text style={styles.subtitle}>
-              Você tem {draftStatusCount} {draftStatusCount === 1 ? "item" : "itens"} em rascunho
+              Você tem {draftStatusCount}{" "}
+              {draftStatusCount === 1 ? "item" : "itens"} em rascunho
             </Text>
           )}
         </View>
