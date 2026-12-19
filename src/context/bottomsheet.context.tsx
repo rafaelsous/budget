@@ -1,11 +1,6 @@
 import { createContext, useCallback, useContext, useState } from "react";
-import {
-  KeyboardAvoidingView,
-  Modal,
-  Platform,
-  Pressable,
-  View,
-} from "react-native";
+import { Modal, Pressable, useWindowDimensions, View } from "react-native";
+import { useKeyboardOffset } from "@/hooks/useKeyboardOffset";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import theme from "@/theme";
 
@@ -22,6 +17,8 @@ export function BottomSheetContextProvider({
   children,
 }: Readonly<React.PropsWithChildren>) {
   const insets = useSafeAreaInsets();
+  const keyboardOffset = useKeyboardOffset();
+  const { height: windowHeight } = useWindowDimensions();
   const [content, setContent] = useState<React.ReactNode | null>(null);
 
   const openBottomSheet = useCallback(
@@ -40,13 +37,13 @@ export function BottomSheetContextProvider({
         onRequestClose={closeBottomSheet}
         statusBarTranslucent
       >
-        <KeyboardAvoidingView
+        <View
           style={{
             flex: 1,
             justifyContent: "flex-end",
             backgroundColor: "rgba(38,38,44,0.35)",
+            paddingBottom: keyboardOffset,
           }}
-          behavior={Platform.OS === "ios" ? "padding" : undefined}
         >
           <Pressable
             style={{ flex: 1 }}
@@ -55,7 +52,10 @@ export function BottomSheetContextProvider({
           />
           <View
             style={{
-              maxHeight: "92%",
+              maxHeight: Math.max(
+                windowHeight - keyboardOffset - insets.top - 24,
+                240,
+              ),
               backgroundColor: theme.COLORS.WHITE,
               borderTopLeftRadius: theme.RADIUS.XL,
               borderTopRightRadius: theme.RADIUS.XL,
@@ -64,7 +64,7 @@ export function BottomSheetContextProvider({
           >
             {content}
           </View>
-        </KeyboardAvoidingView>
+        </View>
       </Modal>
     </BottomSheetContext.Provider>
   );

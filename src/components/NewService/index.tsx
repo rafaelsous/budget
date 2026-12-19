@@ -1,11 +1,10 @@
 import { useState } from "react";
 import CurrencyInput from "react-native-currency-input";
-import { View, Text, TextInput } from "react-native";
+import { View, Text, TextInput, ScrollView } from "react-native";
 
 import { styles } from "./styles";
 
 import { Item } from "@/storage/budgetsStorage";
-import { useKeyboardVisible } from "@/hooks/useKeyboardVisible";
 
 import { useModalContext } from "@/context/modal.context";
 import { useBottomSheetContext } from "@/context/bottomsheet.context";
@@ -40,8 +39,6 @@ export function NewService({
   });
   const [quantity, setQuantity] = useState(() => editingService?.qty ?? 1);
   const [price, setPrice] = useState(() => editingService?.price ?? 0);
-
-  const { isKeyboardVisible } = useKeyboardVisible();
 
   const { openModal } = useModalContext();
   const { closeBottomSheet } = useBottomSheetContext();
@@ -129,7 +126,12 @@ export function NewService({
         />
       </View>
 
-      <View style={styles.content}>
+      <ScrollView
+        style={styles.scroll}
+        contentContainerStyle={styles.content}
+        keyboardShouldPersistTaps="handled"
+        showsVerticalScrollIndicator={false}
+      >
         <BottomSheetInput
           placeholder="Nome"
           onChangeText={setTitle}
@@ -166,9 +168,9 @@ export function NewService({
             onDecrement={handleDecrementQuantity}
           />
         </View>
-      </View>
+      </ScrollView>
 
-      <Footer containerStyle={isKeyboardVisible && { paddingBottom: 0 }}>
+      <Footer>
         {editingService && (
           <Button
             icon={{ name: "trash" }}

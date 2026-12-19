@@ -86,6 +86,10 @@ Os orçamentos e os filtros aplicados são persistidos nas chaves `@budget:budge
 
 O plugin local `plugins/with-cmake-version.js` força o CMake 3.31.6 no build Android. Isso é necessário porque o Android Gradle Plugin usa o CMake 3.22.1 por padrão, e essa versão falha no Windows com caminhos maiores que 260 caracteres ao compilar o código nativo (erro do Ninja em objetos do codegen). Para o build local funcionar, o CMake 3.31.6 precisa estar instalado no Android SDK (pelo Android Studio ou pela CLI: `android sdk install cmake/3.31.6`) e o projeto deve ficar num caminho curto e sem espaços, como `C:\dev\budget`.
 
+### Teclado
+
+No Android em edge-to-edge a janela não encolhe sozinha quando o teclado abre, então o app empurra telas e modais para cima dele usando a altura real do teclado (`useKeyboardOffset`): rodapés de ação ficam logo acima do teclado, o campo focado rola até ficar totalmente visível e o bottom sheet de serviço limita a altura ao espaço livre, com o conteúdo rolável e o botão Salvar fixo. O `softwareKeyboardLayoutMode` fica em `resize` no `app.json` (em `pan` o Android deslocava a janela inteira ao focar e sobrava um vão abaixo dos botões), e o hook desconta o quanto a janela já encolheu sozinha, empurrando só a diferença onde ela não encolhe — como nos modais; mudar o modo exige novo prebuild e build nativo.
+
 ## Qualidade e CI
 
 O workflow de CI do GitHub Actions (`.github/workflows/ci.yml`) roda a cada push e pull request, executando:

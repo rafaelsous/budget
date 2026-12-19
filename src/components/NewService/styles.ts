@@ -34,6 +34,9 @@ export const styles = StyleSheet.create({
     lineHeight: 21,
     color: theme.COLORS.GRAY_500,
   },
+  scroll: {
+    flexShrink: 1,
+  },
   content: {
     paddingVertical: theme.SPACING.XL,
     paddingHorizontal: theme.SPACING.XL,

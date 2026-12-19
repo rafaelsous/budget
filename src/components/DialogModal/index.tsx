@@ -1,5 +1,7 @@
 import { Modal, Text, TouchableWithoutFeedback, View } from "react-native";
 
+import { useKeyboardOffset } from "@/hooks/useKeyboardOffset";
+
 import { styles } from "./styles";
 
 import { IconButton } from "../IconButton";
@@ -26,6 +28,8 @@ export function DialogModal({
   onConfirm,
   onCancel,
 }: Readonly<Props>) {
+  const keyboardOffset = useKeyboardOffset();
+
   return (
     <View style={styles.container}>
       <Modal
@@ -35,7 +39,7 @@ export function DialogModal({
         onRequestClose={onCancel}
       >
         <TouchableWithoutFeedback onPress={onCancel}>
-          <View style={styles.backdrop}>
+          <View style={[styles.backdrop, { paddingBottom: keyboardOffset }]}>
             <TouchableWithoutFeedback onPress={(e) => e.stopPropagation()}>
               <View style={styles.content}>
                 <View style={styles.header}>
